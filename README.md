@@ -18,7 +18,7 @@ Clone this repository into the `plugins` directory of your Rack installation:
 
 ```
 cd Rack/plugins
-git clone https://github.com/yourusername/word-generator.git
+git clone https://github.com/sindarknave/word-generator.git
 cd word-generator
 make
 ```
