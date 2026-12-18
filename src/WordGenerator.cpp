@@ -199,81 +199,75 @@ uint32_t WordGenerator::generatePRN(uint32_t state) {
 }
 
 struct WordGeneratorWidget : ModuleWidget {
-    WordGeneratorWidget(WordGenerator* module) {
+    using WG = WordGenerator;
+
+    WordGeneratorWidget(WG* module) {
         setModule(module);
         setPanel(createPanel(asset::plugin(pluginInstance, "res/WordGenerator.svg")));
-        
-        addChild(createWidget<ScrewSilver>(Vec(RACK_GRID_WIDTH, 0)));
-        addChild(createWidget<ScrewSilver>(Vec(box.size.x - 2 * RACK_GRID_WIDTH, 0)));
-        addChild(createWidget<ScrewSilver>(Vec(RACK_GRID_WIDTH, RACK_GRID_HEIGHT - RACK_GRID_WIDTH)));
-        addChild(createWidget<ScrewSilver>(Vec(box.size.x - 2 * RACK_GRID_WIDTH, RACK_GRID_HEIGHT - RACK_GRID_WIDTH)));
-        
-        // TOP SECTION - REGROUPED
-        // Area 1: Clock Control (Rate Knob, Mode Switch, Rate Attenuverter, Rate CV)
-        addParam(createParamCentered<RoundLargeBlackKnob>(mm2px(Vec(20, 20)), module, WordGenerator::CLOCK_RATE_PARAM));
-        addParam(createParamCentered<Trimpot>(mm2px(Vec(35, 20)), module, WordGenerator::RATE_ATTEN_PARAM)); // Use a smaller knob (trimpot)
-        addInput(createInputCentered<PJ301MPort>(mm2px(Vec(50, 20)), module, WordGenerator::RATE_CV_INPUT));      // Moved to y=20
-        addParam(createParamCentered<CKSS>(mm2px(Vec(65, 20)), module, WordGenerator::CLOCK_MODE_PARAM));
 
-        // Area 2: Sequence Control (Single Cycle Button + Trig In, Run Mode Switch)
-        addParam(createParamCentered<BefacoPush>(mm2px(Vec(20, 40)), module, WordGenerator::SINGLE_CYCLE_BUTTON_PARAM));
-        addInput(createInputCentered<PJ301MPort>(mm2px(Vec(35, 40)), module, WordGenerator::MANUAL_TRIGGER_INPUT));
-        addParam(createParamCentered<CKSS>(mm2px(Vec(50, 40)), module, WordGenerator::RUN_MODE_PARAM));
-
-        // Area 3: Word Param Control (Word Length Knob + CV, Mode Switch + Trig In)
-        auto wordLengthKnob = createParamCentered<RoundBlackKnob>(mm2px(Vec(105, 20)), module, WordGenerator::WORD_LENGTH_PARAM);
-        wordLengthKnob->snap = true;
-        addParam(wordLengthKnob);
-        addInput(createInputCentered<PJ301MPort>(mm2px(Vec(120, 20)), module, WordGenerator::WORD_LENGTH_CV_INPUT));
-        addParam(createParamCentered<CKSS>(mm2px(Vec(105, 40)), module, WordGenerator::MODE_PARAM)); // 16/32 bit mode
-        addInput(createInputCentered<PJ301MPort>(mm2px(Vec(120, 40)), module, WordGenerator::MODE_FLIP_TRIGGER_INPUT));
-
-        // Area 4: PRN Control (PRN Prob Knob + CV)
-        addParam(createParamCentered<RoundBlackKnob>(mm2px(Vec(20, 60)), module, WordGenerator::PRN_PROB_PARAM));
-        addInput(createInputCentered<PJ301MPort>(mm2px(Vec(35, 60)), module, WordGenerator::PRN_PROBABILITY_INPUT));
-        
-        // Area 5 & 6: General Inputs & Outputs (CLK IN, RESET, CLK OUT, FIRST, LAST) - Reverted to previous layout
-        addInput(createInputCentered<PJ301MPort>(mm2px(Vec(65, 60)), module, WordGenerator::CLOCK_INPUT));
-        addInput(createInputCentered<PJ301MPort>(mm2px(Vec(85, 60)), module, WordGenerator::RESET_INPUT));
-        addOutput(createOutputCentered<PJ301MPort>(mm2px(Vec(105, 60)), module, WordGenerator::CLOCK_OUTPUT));
-        addOutput(createOutputCentered<PJ301MPort>(mm2px(Vec(125, 60)), module, WordGenerator::FIRST_BIT_OUTPUT));
-        addOutput(createOutputCentered<PJ301MPort>(mm2px(Vec(145, 60)), module, WordGenerator::LAST_BIT_OUTPUT));
-        
-        // Area 7: Main Outputs (Word A CV/Gate, Word B CV/Gate) - Right Column
-        // Word A Outputs
-        addOutput(createOutputCentered<PJ301MPort>(mm2px(Vec(160, 30)), module, WordGenerator::WORD_A_CV_OUTPUT));
-        addOutput(createOutputCentered<PJ301MPort>(mm2px(Vec(175, 30)), module, WordGenerator::WORD_A_GATE_OUTPUT));
-        // Word B Outputs
-        addOutput(createOutputCentered<PJ301MPort>(mm2px(Vec(160, 50)), module, WordGenerator::WORD_B_CV_OUTPUT));
-        addOutput(createOutputCentered<PJ301MPort>(mm2px(Vec(175, 50)), module, WordGenerator::WORD_B_GATE_OUTPUT));
-
-        // BOTTOM SECTION: WORD A (Controls and Bits)
-        // Invert A Switch & Flip Trigger Jack
-        addParam(createParamCentered<CKSS>(mm2px(Vec(15, 93)), module, WordGenerator::INVERT_A_PARAM));
-        addInput(createInputCentered<PJ301MPort>(mm2px(Vec(40, 93)), module, WordGenerator::INVERT_A_FLIP_TRIGGER_INPUT));
-        
-        float bitSwitchStartX_A = 60.f;
-        float bitSwitchY_A = 96.f;     // Adjusted Y 
-        float bitLightY_A = 98.5f;     // Adjusted Y for lights (2.5mm below switch center, moved up by 2)
-        float bitSwitchSpacingX = 8.f;
-        for (int i = 0; i < 16; i++) {
-            addParam(createParamCentered<CKSS>(mm2px(Vec(bitSwitchStartX_A + i * bitSwitchSpacingX, bitSwitchY_A)), module, WordGenerator::BIT_A_PARAMS + i));
-            addChild(createLightCentered<SmallLight<GreenLight>>(mm2px(Vec(bitSwitchStartX_A + i * bitSwitchSpacingX, bitLightY_A)), module, WordGenerator::BIT_A_LIGHTS + i));
+        for (float x : {RACK_GRID_WIDTH, box.size.x - 2 * RACK_GRID_WIDTH}) {
+            for (float y : {0.f, RACK_GRID_HEIGHT - RACK_GRID_WIDTH})
+                addChild(createWidget<ScrewSilver>(Vec(x, y)));
         }
-        
-        // BOTTOM SECTION: WORD B (Controls and Bits)
-        // Invert B Switch & Flip Trigger Jack
-        addParam(createParamCentered<CKSS>(mm2px(Vec(15, 115)), module, WordGenerator::INVERT_B_PARAM)); // Adjusted Y
-        addInput(createInputCentered<PJ301MPort>(mm2px(Vec(40, 115)), module, WordGenerator::INVERT_B_FLIP_TRIGGER_INPUT)); // Adjusted Y
 
-        float bitSwitchStartX_B = 60.f;
-        float bitSwitchY_B = 118.f;     // Adjusted Y 
-        float bitLightY_B = 120.5f;     // Adjusted Y for lights (2.5mm below switch center)
-        for (int i = 0; i < 16; i++) {
-            addParam(createParamCentered<CKSS>(mm2px(Vec(bitSwitchStartX_B + i * bitSwitchSpacingX, bitSwitchY_B)), module, WordGenerator::BIT_B_PARAMS + i));
-            addChild(createLightCentered<SmallLight<GreenLight>>(mm2px(Vec(bitSwitchStartX_B + i * bitSwitchSpacingX, bitLightY_B)), module, WordGenerator::BIT_B_LIGHTS + i));
-        }
+        // Panel coordinates are in mm, measured from the upper left.
+        auto pos = [](float x, float y) { return mm2px(Vec(x, y)); };
+        auto toggle = [&](float x, float y, int id) {
+            addParam(createParamCentered<CKSS>(pos(x, y), module, id));
+        };
+        auto input = [&](float x, float y, int id) {
+            addInput(createInputCentered<PJ301MPort>(pos(x, y), module, id));
+        };
+        auto output = [&](float x, float y, int id) {
+            addOutput(createOutputCentered<PJ301MPort>(pos(x, y), module, id));
+        };
+
+        const float top = 35.5f;
+        const float bottom = 59.f;
+
+        // Clock
+        addParam(createParamCentered<RoundLargeBlackKnob>(pos(14, top), module, WG::CLOCK_RATE_PARAM));
+        addParam(createParamCentered<Trimpot>(pos(31, top), module, WG::RATE_ATTEN_PARAM));
+        input(47, top, WG::RATE_CV_INPUT);
+        toggle(14, bottom, WG::CLOCK_MODE_PARAM);
+        input(31, bottom, WG::CLOCK_INPUT);
+        input(47, bottom, WG::RESET_INPUT);
+
+        // Pattern
+        addParam(createParamCentered<RoundBlackSnapKnob>(pos(67, top), module, WG::WORD_LENGTH_PARAM));
+        input(84, top, WG::WORD_LENGTH_CV_INPUT);
+        toggle(101, top, WG::MODE_PARAM);
+        addParam(createParamCentered<RoundBlackKnob>(pos(67, bottom), module, WG::PRN_PROB_PARAM));
+        input(84, bottom, WG::PRN_PROBABILITY_INPUT);
+        input(101, bottom, WG::MODE_FLIP_TRIGGER_INPUT);
+
+        // Single cycle and run mode
+        addParam(createParamCentered<BefacoPush>(pos(124, top), module, WG::SINGLE_CYCLE_BUTTON_PARAM));
+        input(124, bottom, WG::MANUAL_TRIGGER_INPUT);
+        toggle(148, (top + bottom) / 2, WG::RUN_MODE_PARAM);
+
+        // Timing outputs
+        output(181, top, WG::CLOCK_OUTPUT);
+        output(173, bottom, WG::FIRST_BIT_OUTPUT);
+        output(189, bottom, WG::LAST_BIT_OUTPUT);
+
+        // Each row has four groups of four, with LEDs clear of the switches.
+        auto row = [&](float y, int invert, int flip, int bits, int leds, int cv, int gate) {
+            toggle(19, y, invert);
+            input(31, y, flip);
+            for (int i = 0; i < 16; ++i) {
+                const float x = 43.5f + 30.f * (i / 4) + 7.f * (i % 4);
+                toggle(x, y, bits + i);
+                addChild(createLightCentered<SmallLight<GreenLight>>(pos(x, y + 6.25f), module, leds + i));
+            }
+            output(173, y, cv);
+            output(189, y, gate);
+        };
+        row(87.5f, WG::INVERT_A_PARAM, WG::INVERT_A_FLIP_TRIGGER_INPUT,
+            WG::BIT_A_PARAMS, WG::BIT_A_LIGHTS, WG::WORD_A_CV_OUTPUT, WG::WORD_A_GATE_OUTPUT);
+        row(112.5f, WG::INVERT_B_PARAM, WG::INVERT_B_FLIP_TRIGGER_INPUT,
+            WG::BIT_B_PARAMS, WG::BIT_B_LIGHTS, WG::WORD_B_CV_OUTPUT, WG::WORD_B_GATE_OUTPUT);
     }
 };
 
-Model* modelWordGenerator = createModel<WordGenerator, WordGeneratorWidget>("WordGenerator"); 
+Model* modelWordGenerator = createModel<WordGenerator, WordGeneratorWidget>("WordGenerator");

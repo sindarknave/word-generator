@@ -15,7 +15,7 @@ SOURCES += $(wildcard src/*.cpp)
 
 # Add files to the ZIP package when running `make dist`
 # The compiled plugin and "plugin.json" are automatically added.
-DISTRIBUTABLES += $(wildcard LICENSE*) res
+DISTRIBUTABLES += $(wildcard LICENSE*) res/WordGenerator.svg
 DISTRIBUTABLES += $(wildcard presets)
 
 # Include the VCV Rack plugin build system

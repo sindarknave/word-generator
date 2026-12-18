@@ -38,6 +38,12 @@ cd word-generator
 make
 ```
 
+## Panel artwork
+
+Edit `res/WordGeneratorText.svg` and keep the control positions in `WordGeneratorWidget` aligned in millimeters.
+To regenerate the outlined panel, install Inkscape and the bold weights of IBM Plex Sans and Space Grotesk, then run `./convert_svg.sh`.
+Commit both SVGs. Rack loads `res/WordGenerator.svg` and doesn't need either font installed.
+
 ## License
 
 This project is licensed under the MIT License - see the LICENSE file for details. 

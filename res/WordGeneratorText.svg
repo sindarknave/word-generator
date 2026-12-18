@@ -1,64 +1,147 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:svg="http://www.w3.org/2000/svg" width="203.2mm" height="128.5mm" version="1.1" viewBox="0 0 203.2 128.5">
-  <!-- Panel background -->
-  <rect x="0" y="0" width="203.2" height="128.5" fill="#F3F0E8" stroke="#000000" stroke-width="0.5"/>
-  
-  <!-- Module title -->
-  <text x="101.6" y="10" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="8" font-weight="bold" fill="#000000">BOOGA WORD GENERATOR</text>
-  
-  <!-- Divider between Top (Global) and Bottom (Word Specific) sections -->
-  <line x1="5" y1="75" x2="198.2" y2="75" stroke="#555555" stroke-width="0.5"/>
-
-  <!-- TOP SECTION LABELS - REGROUPED -->
-  <!-- Area 1: Clock Control (Rate Knob y=30, Mode Switch y=55) -->
-\  <text x="40" y="30" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="4" fill="#000000">CLOCK</text>
-
-  <!-- Area 2: Sequence Control (Sgl Cycle Button y=30, Sgl Trig In y=30, Run Mode Switch y=55) -->
-  <text x="35" y="50" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="4" fill="#000000">SINGLE CYCLE</text>
-
-  <!-- Area 3: Word Param Control (Word Len Knob y=30, Len CV y=30, Mode Switch y=55, Mode Flip Trig y=55) -->
-  <text x="112" y="30" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="4" fill="#000000">WORD LEN</text>
-  <text x="112" y="50" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="4" fill="#000000">16/32 BIT</text>
-
-  <!-- Area 4: PRN Control (PRN Prob Knob y=80, PRN CV y=80) -->
-  <text x="25" y="70" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="4" fill="#000000">PRN</text>
-  
-  <!-- Area 5: General Inputs (Clock In y=80, Reset In y=80) -->
-  <text x="65" y="70" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="4" fill="#000000">CLK IN</text>
-  <text x="85" y="70" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="4" fill="#000000">RESET</text>
-
-  <!-- Area 6: General Outputs (Clock Out y=80) -->
-  <text x="105" y="70" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="4" fill="#000000">CLK OUT</text>
-  <text x="125" y="70" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="4" fill="#000000">FIRST BIT</text>
-  <text x="145" y="70" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="4" fill="#000000">LAST BIT</text>
-
-  <!-- Area 7: Main Outputs (Right Column: Word A y=30, B y=50, FIRST y=25, LAST y=45) -->
-  <text x="160" y="25" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="4" fill="#000000">CV A</text>
-  <text x="160" y="45" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="4" fill="#000000">CV B</text>
-  <text x="175" y="25" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="4" fill="#000000">GATE A</text>
-  <text x="175" y="45" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="4" fill="#000000">GATE B</text>
-
-  <!-- BOTTOM SECTION: WORD A -->
-  <text x="15" y="88" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="4" fill="#000000">INV A</text>
-  <text x="40" y="88" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="3.5" fill="#000000">FLIP A TRIG</text>
-  <text x="120" y="85" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="5" font-weight="bold" fill="#000000">WORD A</text>
-  <!-- Word A Bit Numbers (y=106, start x=60, 8mm spacing) -->
-  <g font-family="Arial, Helvetica, sans-serif" font-size="3.5" fill="#000000" text-anchor="middle">
-    <text x="60" y="90">1</text> <text x="68" y="90">2</text> <text x="76" y="90">3</text> <text x="84" y="90">4</text>
-    <text x="92" y="90">5</text> <text x="100" y="90">6</text> <text x="108" y="90">7</text> <text x="116" y="90">8</text>
-    <text x="124" y="90">9</text> <text x="132" y="90">10</text> <text x="140" y="90">11</text> <text x="148" y="90">12</text>
-    <text x="156" y="90">13</text> <text x="164" y="90">14</text> <text x="172" y="90">15</text> <text x="180" y="90">16</text>
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="203.2mm" height="128.5mm" viewBox="0 0 203.2 128.5">
+  <title>Booga Word Generator</title>
+  <desc>EucQuant, 40 HP. All coordinates are in millimetres. Run convert_svg.sh to outline the type for Rack.</desc>
+  <g id="enamel">
+    <rect x="0" y="0" width="203.2" height="128.5" fill="#f3f0e5"/>
+    <rect x="4" y="12" width="195.2" height="0.7" fill="#1b3036"/>
+    <rect x="163" y="14.5" width="36" height="107.8" fill="#1b3036" rx="1"/>
+    <path d="M56 16 L56 68.5" stroke="#84908a" stroke-width="0.35" fill="none"/>
+    <path d="M112 16 L112 68.5" stroke="#84908a" stroke-width="0.35" fill="none"/>
+    <path d="M4 71.5 L163 71.5" stroke="#1b3036" stroke-width="0.55" fill="none"/>
+    <path d="M163 71.5 L199 71.5" stroke="#8da4a2" stroke-width="0.45" fill="none"/>
+    <path d="M4 97.5 L163 97.5" stroke="#84908a" stroke-width="0.35" fill="none"/>
+    <path d="M163 97.5 L199 97.5" stroke="#8da4a2" stroke-width="0.35" fill="none"/>
+    <path d="M4 122.3 L163 122.3" stroke="#1b3036" stroke-width="0.5" fill="none"/>
   </g>
-
-  <!-- BOTTOM SECTION: WORD B -->
-  <text x="15" y="110" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="4" fill="#000000">INV B</text>
-  <text x="40" y="110" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="3.5" fill="#000000">FLIP B TRIG</text>
-  <text x="120" y="107" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="5" font-weight="bold" fill="#000000">WORD B</text>
-  <!-- Word B Bit Numbers (y=121, start x=60, 8mm spacing) -->
-  <g font-family="Arial, Helvetica, sans-serif" font-size="3.5" fill="#000000" text-anchor="middle">
-    <text x="60" y="112">1</text> <text x="68" y="112">2</text> <text x="76" y="112">3</text> <text x="84" y="112">4</text>
-    <text x="92" y="112">5</text> <text x="100" y="112">6</text> <text x="108" y="112">7</text> <text x="116" y="112">8</text>
-    <text x="124" y="112">9</text> <text x="132" y="112">10</text> <text x="140" y="112">11</text> <text x="148" y="112">12</text>
-    <text x="156" y="112">13</text> <text x="164" y="112">14</text> <text x="172" y="112">15</text> <text x="180" y="112">16</text>
+  <g id="nameplate">
+    <path d="M5 9 H8 V6 H11 V9 H13 V6 H15" stroke="#d14a20" stroke-width="0.95" fill="none"/>
+    <text x="17.4" y="9.15" font-family="Space Grotesk" font-size="7.9" font-weight="700" text-anchor="start" fill="#1b3036" letter-spacing="0.27">BOOGA</text>
+    <text x="49.2" y="8.95" font-family="IBM Plex Sans" font-size="5.2" font-weight="700" text-anchor="start" fill="#1b3036" letter-spacing="0.85">WORD GENERATOR</text>
+    <path d="M114 8.8 h2.8 V4.5 h2.8 V8.8 h2.8 V8.8 h2.8 V4.5 h2.8 V4.5 h2.8 V8.8 h2.8 V4.5 h2.8 V8.8 h2.8 V4.5 h2.8 V8.8 h2.8 V8.8 h2.8 V4.5 h2.8 V8.8 h2.8 V8.8 h2.8 V4.5 h2.8 V8.8 h2.8" stroke="#d14a20" stroke-width="0.75" fill="none"/>
+    <text x="190.6" y="8.95" font-family="IBM Plex Sans" font-size="4.9" font-weight="700" text-anchor="end" fill="#1b3036" letter-spacing="0.15">EucQuant</text>
+  </g>
+  <g id="section-titles">
+    <path d="M4.5 18.28 L20.3 18.28" stroke="#84908a" stroke-width="0.36" fill="none"/>
+    <path d="M39.7 18.28 L52.6 18.28" stroke="#84908a" stroke-width="0.36" fill="none"/>
+    <text x="30" y="19.6" font-family="IBM Plex Sans" font-size="4.1" font-weight="700" text-anchor="middle" fill="#d14a20" letter-spacing="0.55">CLOCK</text>
+    <path d="M59.5 18.28 L71.4 18.28" stroke="#84908a" stroke-width="0.36" fill="none"/>
+    <path d="M96.6 18.28 L108.5 18.28" stroke="#84908a" stroke-width="0.36" fill="none"/>
+    <text x="84" y="19.6" font-family="IBM Plex Sans" font-size="4.1" font-weight="700" text-anchor="middle" fill="#d14a20" letter-spacing="0.55">PATTERN</text>
+    <path d="M115.5 18.28 L128 18.28" stroke="#84908a" stroke-width="0.36" fill="none"/>
+    <path d="M146.8 18.28 L159.5 18.28" stroke="#84908a" stroke-width="0.36" fill="none"/>
+    <text x="137.4" y="19.6" font-family="IBM Plex Sans" font-size="4.1" font-weight="700" text-anchor="middle" fill="#d14a20" letter-spacing="0.55">CYCLE</text>
+    <path d="M165.3 18.28 L168.8 18.28" stroke="#8da4a2" stroke-width="0.36" fill="none"/>
+    <path d="M193.2 18.28 L196.7 18.28" stroke="#8da4a2" stroke-width="0.36" fill="none"/>
+    <text x="181" y="19.6" font-family="IBM Plex Sans" font-size="4.1" font-weight="700" text-anchor="middle" fill="#fffdf2" letter-spacing="0.55">OUTPUTS</text>
+  </g>
+  <g id="clock">
+    <text x="14" y="25.5" font-family="IBM Plex Sans" font-size="3.65" font-weight="700" text-anchor="middle" fill="#1b3036">RATE</text>
+    <path d="M9.392 40.433 L8.846 41.017 M8.437 39.323 L7.778 39.776 M7.744 38.034 L7.002 38.334 M7.345 36.626 L6.556 36.759 M7.258 35.164 L6.459 35.125 M7.489 33.719 L6.091 33.336 M8.026 32.357 L7.318 31.985 M8.844 31.143 L8.233 30.627 M9.905 30.134 L9.42 29.498 M11.158 29.377 L10.821 28.652 M12.545 28.909 L12.372 28.128 M15.455 28.909 L15.628 28.128 M16.842 29.377 L17.179 28.652 M18.095 30.134 L18.58 29.498 M19.156 31.143 L19.767 30.627 M19.974 32.357 L20.682 31.985 M20.511 33.719 L21.909 33.336 M20.742 35.164 L21.541 35.125 M20.655 36.626 L21.444 36.759 M20.256 38.034 L20.998 38.334 M19.563 39.323 L20.222 39.776 M18.608 40.433 L19.154 41.017" stroke="#1b3036" stroke-width="0.32" fill="none"/>
+    <path d="M10.564 41.31 L9.826 42.558 M14 28.75 L14 27.3 M17.436 41.31 L18.174 42.558" stroke="#d14a20" stroke-width="0.6" fill="none"/>
+    <text x="7.9" y="44.9" font-family="IBM Plex Sans" font-size="3.2" font-weight="700" text-anchor="middle" fill="#4d605e">0.1</text>
+    <text x="14" y="45" font-family="IBM Plex Sans" font-size="3.2" font-weight="700" text-anchor="middle" fill="#4d605e">Hz</text>
+    <text x="20" y="44.9" font-family="IBM Plex Sans" font-size="3.2" font-weight="700" text-anchor="middle" fill="#4d605e">1k</text>
+    <text x="31" y="25.5" font-family="IBM Plex Sans" font-size="3.65" font-weight="700" text-anchor="middle" fill="#1b3036">DEPTH</text>
+    <path d="M27.224 36.251 L26.439 36.407 M27.443 34.027 L26.704 33.721 M28.861 32.299 L28.417 31.634 M33.139 32.299 L33.583 31.634 M34.557 34.027 L35.296 33.721 M34.776 36.251 L35.561 36.407" stroke="#1b3036" stroke-width="0.32" fill="none"/>
+    <path d="M28.278 38.222 L27.252 39.248 M31 31.65 L31 30.2 M33.722 38.222 L34.748 39.248" stroke="#d14a20" stroke-width="0.6" fill="none"/>
+    <text x="26.4" y="41.8" font-family="IBM Plex Sans" font-size="3.9" font-weight="700" text-anchor="middle" fill="#1b3036">−</text>
+    <text x="35.6" y="41.8" font-family="IBM Plex Sans" font-size="3.9" font-weight="700" text-anchor="middle" fill="#1b3036">+</text>
+    <text x="47" y="25.5" font-family="IBM Plex Sans" font-size="3.65" font-weight="700" text-anchor="middle" fill="#1b3036">RATE CV</text>
+    <text x="14" y="51.3" font-family="IBM Plex Sans" font-size="3.65" font-weight="700" text-anchor="middle" fill="#1b3036">EXT</text>
+    <text x="14" y="67" font-family="IBM Plex Sans" font-size="3.65" font-weight="700" text-anchor="middle" fill="#1b3036">INT</text>
+    <text x="31" y="51.3" font-family="IBM Plex Sans" font-size="3.65" font-weight="700" text-anchor="middle" fill="#1b3036">CLK IN</text>
+    <text x="47" y="51.3" font-family="IBM Plex Sans" font-size="3.65" font-weight="700" text-anchor="middle" fill="#1b3036">RESET</text>
+  </g>
+  <g id="pattern">
+    <text x="67" y="25.5" font-family="IBM Plex Sans" font-size="3.65" font-weight="700" text-anchor="middle" fill="#1b3036">LENGTH</text>
+    <path d="M62.639 39.092 L62.022 39.601 M61.676 37.392 L60.922 37.659 M61.35 35.465 L60.55 35.459 M61.7 33.542 L60.95 33.264 M62.685 31.853 L61.577 30.917 M64.185 30.601 L63.787 29.907 M66.023 29.935 L65.884 29.147 M67.977 29.935 L68.116 29.147 M69.815 30.601 L70.213 29.907 M71.315 31.853 L72.423 30.917 M72.3 33.542 L73.05 33.264 M72.65 35.465 L73.45 35.459 M72.324 37.392 L73.078 37.659 M71.361 39.092 L71.978 39.601" stroke="#1b3036" stroke-width="0.32" fill="none"/>
+    <path d="M64.124 40.363 L63.386 41.611 M69.876 40.363 L70.614 41.611" stroke="#d14a20" stroke-width="0.6" fill="none"/>
+    <text x="62.2" y="44" font-family="IBM Plex Sans" font-size="3.2" font-weight="700" text-anchor="middle" fill="#4d605e">1</text>
+    <text x="72.3" y="44" font-family="IBM Plex Sans" font-size="3.2" font-weight="700" text-anchor="middle" fill="#4d605e">16</text>
+    <text x="84" y="25.5" font-family="IBM Plex Sans" font-size="3.65" font-weight="700" text-anchor="middle" fill="#1b3036">LEN CV</text>
+    <text x="101" y="25.5" font-family="IBM Plex Sans" font-size="3.65" font-weight="700" text-anchor="middle" fill="#1b3036">32 BIT</text>
+    <text x="101" y="44" font-family="IBM Plex Sans" font-size="3.65" font-weight="700" text-anchor="middle" fill="#1b3036">16 BIT</text>
+    <text x="67" y="50.5" font-family="IBM Plex Sans" font-size="3.65" font-weight="700" text-anchor="middle" fill="#1b3036">PRN</text>
+    <path d="M62.718 62.686 L62.112 63.208 M61.763 61.121 L61.022 61.421 M61.36 59.333 L60.561 59.38 M61.55 57.509 L60.152 57.127 M62.315 55.843 L61.651 55.396 M63.572 54.509 L63.087 53.873 M65.191 53.647 L64.935 52.89 M68.809 53.647 L69.065 52.89 M70.428 54.509 L70.913 53.873 M71.685 55.843 L72.349 55.396 M72.45 57.509 L73.848 57.127 M72.64 59.333 L73.439 59.38 M72.237 61.121 L72.978 61.421 M71.282 62.686 L71.888 63.208" stroke="#1b3036" stroke-width="0.32" fill="none"/>
+    <path d="M64.124 63.863 L63.386 65.111 M67 53.35 L67 51.9 M69.876 63.863 L70.614 65.111" stroke="#d14a20" stroke-width="0.6" fill="none"/>
+    <text x="61.8" y="67.9" font-family="IBM Plex Sans" font-size="3.2" font-weight="700" text-anchor="middle" fill="#4d605e">0</text>
+    <text x="73.25" y="67.9" font-family="IBM Plex Sans" font-size="3.2" font-weight="700" text-anchor="middle" fill="#4d605e">100%</text>
+    <text x="84" y="51.3" font-family="IBM Plex Sans" font-size="3.65" font-weight="700" text-anchor="middle" fill="#1b3036">PRN CV</text>
+    <text x="101" y="51.3" font-family="IBM Plex Sans" font-size="3.65" font-weight="700" text-anchor="middle" fill="#1b3036">FLIP</text>
+    <path d="M101 45.8 L101 47.3" stroke="#84908a" stroke-width="0.45" fill="none"/>
+  </g>
+  <g id="cycle">
+    <text x="124" y="25.5" font-family="IBM Plex Sans" font-size="3.65" font-weight="700" text-anchor="middle" fill="#1b3036">START</text>
+    <text x="124" y="51.3" font-family="IBM Plex Sans" font-size="3.65" font-weight="700" text-anchor="middle" fill="#1b3036">TRIG IN</text>
+    <path d="M124 42 L124 47" stroke="#84908a" stroke-width="0.45" fill="none"/>
+    <text x="148" y="40" font-family="IBM Plex Sans" font-size="3.65" font-weight="700" text-anchor="middle" fill="#1b3036">SINGLE</text>
+    <text x="148" y="56.4" font-family="IBM Plex Sans" font-size="3.65" font-weight="700" text-anchor="middle" fill="#1b3036">AUTO</text>
+    <path d="M140.5 33 h4.5 v-4.5 h6 v4.5 h4.5" stroke="#d14a20" stroke-width="0.58" fill="none"/>
+    <path d="M140.5 65 h1.5 v-4.5 h2.4 v4.5 h2.4 v-4.5 h2.4 v4.5 h2.4 v-4.5 h2.4 v4.5 h1.5" stroke="#d14a20" stroke-width="0.58" fill="none"/>
+  </g>
+  <g id="timing-outputs">
+    <text x="181" y="25.5" font-family="IBM Plex Sans" font-size="3.65" font-weight="700" text-anchor="middle" fill="#fffdf2">CLOCK</text>
+    <text x="173" y="51.3" font-family="IBM Plex Sans" font-size="3.65" font-weight="700" text-anchor="middle" fill="#fffdf2">FIRST</text>
+    <text x="189" y="51.3" font-family="IBM Plex Sans" font-size="3.65" font-weight="700" text-anchor="middle" fill="#fffdf2">LAST</text>
+    <path d="M166.6 37 H169 V34 H172 V37 H174.4 M187.6 37 H190 V34 H193 V37 H195.4" stroke="#8da4a2" stroke-width="0.52" fill="none"/>
+  </g>
+  <g id="word-A">
+    <rect x="4.25" y="81.9" width="9.5" height="11.2" fill="#d14a20" rx="0.7"/>
+    <text x="9" y="90.05" font-family="Space Grotesk" font-size="7.45" font-weight="700" text-anchor="middle" fill="#fffdf2">A</text>
+    <text x="19.5" y="81.1" font-family="IBM Plex Sans" font-size="3.4" font-weight="700" text-anchor="middle" fill="#1b3036">INV</text>
+    <text x="19.5" y="94.95" font-family="IBM Plex Sans" font-size="3.1" font-weight="700" text-anchor="middle" fill="#4d605e">NORM</text>
+    <text x="31" y="81.1" font-family="IBM Plex Sans" font-size="3.4" font-weight="700" text-anchor="middle" fill="#1b3036">FLIP</text>
+    <path d="M37.35 77.5 L37.35 95.75" stroke="#84908a" stroke-width="0.35" fill="none"/>
+    <text x="43.5" y="81.4" font-family="IBM Plex Sans" font-size="3.95" font-weight="700" text-anchor="middle" fill="#1b3036">1</text>
+    <text x="50.5" y="81.4" font-family="IBM Plex Sans" font-size="3.95" font-weight="700" text-anchor="middle" fill="#1b3036">2</text>
+    <text x="57.5" y="81.4" font-family="IBM Plex Sans" font-size="3.95" font-weight="700" text-anchor="middle" fill="#1b3036">3</text>
+    <text x="64.5" y="81.4" font-family="IBM Plex Sans" font-size="3.95" font-weight="700" text-anchor="middle" fill="#1b3036">4</text>
+    <path d="M69 78.5 L69 95" stroke="#b7c0b8" stroke-width="0.32" fill="none"/>
+    <text x="73.5" y="81.4" font-family="IBM Plex Sans" font-size="3.95" font-weight="700" text-anchor="middle" fill="#1b3036">5</text>
+    <text x="80.5" y="81.4" font-family="IBM Plex Sans" font-size="3.95" font-weight="700" text-anchor="middle" fill="#1b3036">6</text>
+    <text x="87.5" y="81.4" font-family="IBM Plex Sans" font-size="3.95" font-weight="700" text-anchor="middle" fill="#1b3036">7</text>
+    <text x="94.5" y="81.4" font-family="IBM Plex Sans" font-size="3.95" font-weight="700" text-anchor="middle" fill="#1b3036">8</text>
+    <path d="M99 78.5 L99 95" stroke="#b7c0b8" stroke-width="0.32" fill="none"/>
+    <text x="103.5" y="81.4" font-family="IBM Plex Sans" font-size="3.95" font-weight="700" text-anchor="middle" fill="#1b3036">9</text>
+    <text x="110.5" y="81.4" font-family="IBM Plex Sans" font-size="3.95" font-weight="700" text-anchor="middle" fill="#1b3036">10</text>
+    <text x="117.5" y="81.4" font-family="IBM Plex Sans" font-size="3.95" font-weight="700" text-anchor="middle" fill="#1b3036">11</text>
+    <text x="124.5" y="81.4" font-family="IBM Plex Sans" font-size="3.95" font-weight="700" text-anchor="middle" fill="#1b3036">12</text>
+    <path d="M129 78.5 L129 95" stroke="#b7c0b8" stroke-width="0.32" fill="none"/>
+    <text x="133.5" y="81.4" font-family="IBM Plex Sans" font-size="3.95" font-weight="700" text-anchor="middle" fill="#1b3036">13</text>
+    <text x="140.5" y="81.4" font-family="IBM Plex Sans" font-size="3.95" font-weight="700" text-anchor="middle" fill="#1b3036">14</text>
+    <text x="147.5" y="81.4" font-family="IBM Plex Sans" font-size="3.95" font-weight="700" text-anchor="middle" fill="#1b3036">15</text>
+    <text x="154.5" y="81.4" font-family="IBM Plex Sans" font-size="3.95" font-weight="700" text-anchor="middle" fill="#1b3036">16</text>
+    <text x="173" y="81.1" font-family="IBM Plex Sans" font-size="3.55" font-weight="700" text-anchor="middle" fill="#fffdf2">CV A</text>
+    <text x="189" y="81.1" font-family="IBM Plex Sans" font-size="3.55" font-weight="700" text-anchor="middle" fill="#fffdf2">GATE A</text>
+  </g>
+  <g id="word-B">
+    <rect x="4.25" y="106.9" width="9.5" height="11.2" fill="#d14a20" rx="0.7"/>
+    <text x="9" y="115.05" font-family="Space Grotesk" font-size="7.45" font-weight="700" text-anchor="middle" fill="#fffdf2">B</text>
+    <text x="19.5" y="106.1" font-family="IBM Plex Sans" font-size="3.4" font-weight="700" text-anchor="middle" fill="#1b3036">INV</text>
+    <text x="19.5" y="119.95" font-family="IBM Plex Sans" font-size="3.1" font-weight="700" text-anchor="middle" fill="#4d605e">NORM</text>
+    <text x="31" y="106.1" font-family="IBM Plex Sans" font-size="3.4" font-weight="700" text-anchor="middle" fill="#1b3036">FLIP</text>
+    <path d="M37.35 102.5 L37.35 120.75" stroke="#84908a" stroke-width="0.35" fill="none"/>
+    <text x="43.5" y="106.4" font-family="IBM Plex Sans" font-size="3.95" font-weight="700" text-anchor="middle" fill="#1b3036">1</text>
+    <text x="50.5" y="106.4" font-family="IBM Plex Sans" font-size="3.95" font-weight="700" text-anchor="middle" fill="#1b3036">2</text>
+    <text x="57.5" y="106.4" font-family="IBM Plex Sans" font-size="3.95" font-weight="700" text-anchor="middle" fill="#1b3036">3</text>
+    <text x="64.5" y="106.4" font-family="IBM Plex Sans" font-size="3.95" font-weight="700" text-anchor="middle" fill="#1b3036">4</text>
+    <path d="M69 103.5 L69 120" stroke="#b7c0b8" stroke-width="0.32" fill="none"/>
+    <text x="73.5" y="106.4" font-family="IBM Plex Sans" font-size="3.95" font-weight="700" text-anchor="middle" fill="#1b3036">5</text>
+    <text x="80.5" y="106.4" font-family="IBM Plex Sans" font-size="3.95" font-weight="700" text-anchor="middle" fill="#1b3036">6</text>
+    <text x="87.5" y="106.4" font-family="IBM Plex Sans" font-size="3.95" font-weight="700" text-anchor="middle" fill="#1b3036">7</text>
+    <text x="94.5" y="106.4" font-family="IBM Plex Sans" font-size="3.95" font-weight="700" text-anchor="middle" fill="#1b3036">8</text>
+    <path d="M99 103.5 L99 120" stroke="#b7c0b8" stroke-width="0.32" fill="none"/>
+    <text x="103.5" y="106.4" font-family="IBM Plex Sans" font-size="3.95" font-weight="700" text-anchor="middle" fill="#1b3036">9</text>
+    <text x="110.5" y="106.4" font-family="IBM Plex Sans" font-size="3.95" font-weight="700" text-anchor="middle" fill="#1b3036">10</text>
+    <text x="117.5" y="106.4" font-family="IBM Plex Sans" font-size="3.95" font-weight="700" text-anchor="middle" fill="#1b3036">11</text>
+    <text x="124.5" y="106.4" font-family="IBM Plex Sans" font-size="3.95" font-weight="700" text-anchor="middle" fill="#1b3036">12</text>
+    <path d="M129 103.5 L129 120" stroke="#b7c0b8" stroke-width="0.32" fill="none"/>
+    <text x="133.5" y="106.4" font-family="IBM Plex Sans" font-size="3.95" font-weight="700" text-anchor="middle" fill="#1b3036">13</text>
+    <text x="140.5" y="106.4" font-family="IBM Plex Sans" font-size="3.95" font-weight="700" text-anchor="middle" fill="#1b3036">14</text>
+    <text x="147.5" y="106.4" font-family="IBM Plex Sans" font-size="3.95" font-weight="700" text-anchor="middle" fill="#1b3036">15</text>
+    <text x="154.5" y="106.4" font-family="IBM Plex Sans" font-size="3.95" font-weight="700" text-anchor="middle" fill="#1b3036">16</text>
+    <text x="173" y="106.1" font-family="IBM Plex Sans" font-size="3.55" font-weight="700" text-anchor="middle" fill="#fffdf2">CV B</text>
+    <text x="189" y="106.1" font-family="IBM Plex Sans" font-size="3.55" font-weight="700" text-anchor="middle" fill="#fffdf2">GATE B</text>
   </g>
 </svg>
