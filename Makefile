@@ -1,5 +1,5 @@
-# If RACK_DIR is not defined when calling the Makefile, default to two directories above
-RACK_DIR ?= ../
+# Support both Rack/plugins/word-generator and a plugin inside the SDK.
+RACK_DIR ?= $(if $(wildcard ../plugin.mk),..,../..)
 
 # FLAGS will be passed to both the C and C++ compiler
 FLAGS +=
@@ -20,3 +20,15 @@ DISTRIBUTABLES += $(wildcard presets)
 
 # Include the VCV Rack plugin build system
 include $(RACK_DIR)/plugin.mk
+
+# Exercise the module's process() method without starting the Rack UI.
+.PHONY: test
+test: build/test-sequencer
+	LD_LIBRARY_PATH="$(RACK_DIR)$${LD_LIBRARY_PATH:+:$$LD_LIBRARY_PATH}" \
+	DYLD_LIBRARY_PATH="$(RACK_DIR)$${DYLD_LIBRARY_PATH:+:$$DYLD_LIBRARY_PATH}" \
+	./build/test-sequencer
+
+build/test-sequencer: build/tests/Sequencer.cpp.o $(OBJECTS)
+	$(CXX) $(CXXFLAGS) -o $@ $^ -L$(RACK_DIR) -lRack
+
+-include build/tests/Sequencer.cpp.d

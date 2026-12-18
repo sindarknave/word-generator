@@ -4,12 +4,12 @@ using namespace rack;
 
 WordGenerator::WordGenerator() {
     config(NUM_PARAMS, NUM_INPUTS, NUM_OUTPUTS, NUM_LIGHTS);
-    
+
     auto clockRateParamQuantity = configParam(CLOCK_RATE_PARAM, log2f(0.1f), log2f(1000.f), log2f(10.f), "Clock Rate", " Hz");
     clockRateParamQuantity->displayBase = 2.f;
 
     configSwitch(CLOCK_MODE_PARAM, 0, 1, 0, "Clock Mode", {"Internal", "External"});
-    
+
     auto wordLengthParamQuantity = configParam(WORD_LENGTH_PARAM, 1.f, 16.f, 16.f, "Word Length", " bits");
     wordLengthParamQuantity->snapEnabled = true;
 
@@ -20,16 +20,12 @@ WordGenerator::WordGenerator() {
     configSwitch(INVERT_A_PARAM, 0, 1, 0, "Invert Word A");
     configSwitch(INVERT_B_PARAM, 0, 1, 0, "Invert Word B");
     configParam(RATE_ATTEN_PARAM, -1.f, 1.f, 0.f, "Clock Rate Attenuverter");
-    
-    wordA_switches = 0;
-    wordB_switches = 0;
+
     for (int i = 0; i < 16; i++) {
         configSwitch(BIT_A_PARAMS + i, 0, 1, 0, string::f("Word A Bit %d", i + 1));
-        if (params[BIT_A_PARAMS + i].getValue() > 0.5f) wordA_switches |= (1 << i);
         configSwitch(BIT_B_PARAMS + i, 0, 1, 0, string::f("Word B Bit %d", i + 1));
-        if (params[BIT_B_PARAMS + i].getValue() > 0.5f) wordB_switches |= (1 << i);
     }
-    
+
     configInput(CLOCK_INPUT, "Clock");
     configInput(RESET_INPUT, "Reset");
     configInput(MANUAL_TRIGGER_INPUT, "Single Cycle Ext. Trigger");
@@ -39,7 +35,7 @@ WordGenerator::WordGenerator() {
     configInput(WORD_LENGTH_CV_INPUT, "Word Length CV");
     configInput(MODE_FLIP_TRIGGER_INPUT, "Flip 16/32 Mode Trigger");
     configInput(RATE_CV_INPUT, "Clock Rate CV");
-    
+
     configOutput(WORD_A_GATE_OUTPUT, "Word A Gate");
     configOutput(WORD_B_GATE_OUTPUT, "Word B Gate");
     configOutput(WORD_A_CV_OUTPUT, "Word A CV");
@@ -47,213 +43,154 @@ WordGenerator::WordGenerator() {
     configOutput(FIRST_BIT_OUTPUT, "First Bit");
     configOutput(LAST_BIT_OUTPUT, "Last Bit");
     configOutput(CLOCK_OUTPUT, "Clock");
-    
-    prnState = rack::random::u32(); if (prnState == 0) prnState = 0xabcdef12;
-    currentPrnPatternA = prnState & 0xFFFF; currentPrnPatternB = (prnState >> 16) & 0xFFFF;
-    stepFinalWordA = wordA_switches;
-    stepFinalWordB = wordB_switches;
+
+    resetSequence();
+}
+
+void WordGenerator::clearPulses() {
+    firstBitPulse.reset();
+    lastBitPulse.reset();
+    wordAGatePulse.reset();
+    wordBGatePulse.reset();
+}
+
+void WordGenerator::resetSequence() {
+    nextStep = 0;
+    bitMask = 1;
+    swapWords = false;
+    singleCycleActive = false;
+    clockPhase = 0.0;
+    internalClockHigh = false;
+    clearPulses();
+
+    prnState = random::u32();
+    if (prnState == 0) prnState = 0xabcdef12;
+    latchWords(0.f);
+}
+
+void WordGenerator::onReset(const ResetEvent& e) {
+    Module::onReset(e);
+    resetSequence();
+}
+
+void WordGenerator::latchWords(float probability) {
+    wordA = 0;
+    wordB = 0;
+    for (int i = 0; i < 16; ++i) {
+        const uint16_t mask = 1u << i;
+        bool a = params[BIT_A_PARAMS + i].getValue() > 0.5f;
+        bool b = params[BIT_B_PARAMS + i].getValue() > 0.5f;
+        if (probability > 0.f) {
+            if (random::uniform() < probability) a = (prnState & mask) != 0;
+            if (random::uniform() < probability) b = ((prnState >> 16) & mask) != 0;
+        }
+        if (a) wordA |= mask;
+        if (b) wordB |= mask;
+    }
+}
+
+bool WordGenerator::processClock(const ProcessArgs& args, bool external) {
+    const float voltage = inputs[CLOCK_INPUT].getVoltage();
+    // Track the jack even in internal mode so selecting a held high isn't an edge.
+    const bool edge = clockTrigger.process(voltage, 0.1f, 1.f);
+    if (external) {
+        internalClockHigh = false;
+        outputs[CLOCK_OUTPUT].setVoltage(voltage);
+        return edge;
+    }
+
+    const float rate = params[CLOCK_RATE_PARAM].getValue()
+        + inputs[RATE_CV_INPUT].getVoltage() / 5.f * params[RATE_ATTEN_PARAM].getValue();
+    const float hz = std::exp2(clamp(rate, std::log2(0.1f), std::log2(1000.f)));
+    clockPhase += double(hz) * args.sampleTime;
+    const bool tick = clockPhase >= 1.0;
+    if (tick) {
+        clockPhase -= 1.0;
+        internalClockHigh = true;
+    } else if (clockPhase >= 0.5) {
+        internalClockHigh = false;
+    }
+    outputs[CLOCK_OUTPUT].setVoltage(internalClockHigh ? 10.f : 0.f);
+    return tick;
 }
 
 void WordGenerator::process(const ProcessArgs& args) {
-    int runMode = std::round(params[RUN_MODE_PARAM].getValue());
-    int wordLength;
-    int wordLengthParamValue = (int)std::round(params[WORD_LENGTH_PARAM].getValue());
-    if (inputs[WORD_LENGTH_CV_INPUT].isConnected()) {
-        float cvValue = inputs[WORD_LENGTH_CV_INPUT].getVoltage();
-        int cvSteps = static_cast<int>(std::round(cvValue * 1.5f));
-        wordLength = std::max(1, std::min(16, wordLengthParamValue + cvSteps));
-    } else {
-        wordLength = wordLengthParamValue;
-    }
-    wordLength = std::max(1, wordLength);
+    auto flip = [&](dsp::SchmittTrigger& trigger, InputIds input, ParamIds param) {
+        if (trigger.process(inputs[input].getVoltage(), 0.1f, 1.f))
+            params[param].setValue(1.f - params[param].getValue());
+    };
+    flip(modeFlipTrigger, MODE_FLIP_TRIGGER_INPUT, MODE_PARAM);
+    flip(invertAFlipTrigger, INVERT_A_FLIP_TRIGGER_INPUT, INVERT_A_PARAM);
+    flip(invertBFlipTrigger, INVERT_B_FLIP_TRIGGER_INPUT, INVERT_B_PARAM);
 
-    int clockMode = std::round(params[CLOCK_MODE_PARAM].getValue());
-    if (modeFlipTrigger.process(inputs[MODE_FLIP_TRIGGER_INPUT].getVoltage())) {
-        params[MODE_PARAM].setValue(1.0f - params[MODE_PARAM].getValue());
-    }
-    bool is16BitMode = params[MODE_PARAM].getValue() < 0.5f;
+    if (resetTrigger.process(inputs[RESET_INPUT].getVoltage(), 0.1f, 1.f))
+        resetSequence();
 
-    uint16_t current_wordA_switches = 0;
-    uint16_t current_wordB_switches = 0;
-    for (int i = 0; i < 16; i++) {
-        if (params[BIT_A_PARAMS + i].getValue() > 0.5f) current_wordA_switches |= (1 << i);
-        if (params[BIT_B_PARAMS + i].getValue() > 0.5f) current_wordB_switches |= (1 << i);
-    }
-    wordA_switches = current_wordA_switches;
-    wordB_switches = current_wordB_switches;
-
-    // Triggers & State Management (Invert, Reset, Single Cycle)
-    if (invertAFlipTrigger.process(inputs[INVERT_A_FLIP_TRIGGER_INPUT].getVoltage())) {
-        params[INVERT_A_PARAM].setValue(1.0f - params[INVERT_A_PARAM].getValue());
-    }
-    if (invertBFlipTrigger.process(inputs[INVERT_B_FLIP_TRIGGER_INPUT].getVoltage())) {
-        params[INVERT_B_PARAM].setValue(1.0f - params[INVERT_B_PARAM].getValue());
-    }
-    bool resetPressed = resetTrigger.process(inputs[RESET_INPUT].getVoltage());
-    bool singleCycleBtnPressed = singleCycleButtonTrigger.process(params[SINGLE_CYCLE_BUTTON_PARAM].getValue());
-    bool manualExtGate = manualExtTrigger.process(inputs[MANUAL_TRIGGER_INPUT].getVoltage());
-
-    if (resetPressed) {
-        currentStep = 0; clockPhase = 0.f; forceSingleCycle = false; singleCycleComplete = false;
-        prnState = rack::random::u32(); if (prnState == 0) prnState = 0xabcdef12;
-        currentPrnPatternA = prnState & 0xFFFF; currentPrnPatternB = (prnState >> 16) & 0xFFFF;
-        stepFinalWordA = wordA_switches; stepFinalWordB = wordB_switches;
-    }
-    if (singleCycleBtnPressed || manualExtGate) {
-        currentStep = 0; forceSingleCycle = true; singleCycleComplete = false;
-        if (clockMode == 1) { // EXTERNAL: immediate first step processing
-            prnState = generatePRN(prnState);
-            currentPrnPatternA = prnState & 0xFFFF; currentPrnPatternB = (prnState >> 16) & 0xFFFF;
-            float prnProbKnobValue = params[PRN_PROB_PARAM].getValue();
-            float prnProbCv = inputs[PRN_PROBABILITY_INPUT].isConnected() ? (inputs[PRN_PROBABILITY_INPUT].getVoltage() / 10.f) : 0.f;
-            float finalPrnProbability = clamp(prnProbKnobValue + prnProbCv, 0.f, 1.f);
-            uint16_t firstStepWordA_imm = 0; uint16_t firstStepWordB_imm = 0;
-            for (int i = 0; i < 16; ++i) {
-                if (random::uniform() < finalPrnProbability) { if (currentPrnPatternA & (1 << i)) firstStepWordA_imm |= (1 << i); }
-                else { if (wordA_switches & (1 << i)) firstStepWordA_imm |= (1 << i); }
-                if (random::uniform() < finalPrnProbability) { if (currentPrnPatternB & (1 << i)) firstStepWordB_imm |= (1 << i); }
-                else { if (wordB_switches & (1 << i)) firstStepWordB_imm |= (1 << i); }
-            }
-            stepFinalWordA = firstStepWordA_imm; stepFinalWordB = firstStepWordB_imm;
-            firstBitPulse.trigger(0.001f);
-            int effectiveSeqLen = is16BitMode ? wordLength : (wordLength * 2);
-            if (0 == effectiveSeqLen - 1) { lastBitPulse.trigger(0.001f); singleCycleComplete = true; }
-        }
+    const bool button = singleCycleButtonTrigger.process(params[SINGLE_CYCLE_BUTTON_PARAM].getValue());
+    const bool trigger = manualExtTrigger.process(inputs[MANUAL_TRIGGER_INPUT].getVoltage(), 0.1f, 1.f);
+    const bool start = button || trigger;
+    if (start) {
+        nextStep = 0;
+        singleCycleActive = true;
     }
 
-    if (forceSingleCycle) { isRunning = !singleCycleComplete; if(singleCycleComplete) forceSingleCycle = false; }
-    else { isRunning = (runMode == 0); }
-    
-    bool clockTick = false;
-    if (clockMode == 0) { // Internal Clock
-        float clockRateValue = params[CLOCK_RATE_PARAM].getValue();
-        float modulatedClockRate = clockRateValue;
-        if (inputs[RATE_CV_INPUT].isConnected()) {
-            float cvVoltage = inputs[RATE_CV_INPUT].getVoltage();
-            float attenuverterValue = params[RATE_ATTEN_PARAM].getValue();
-            modulatedClockRate += (cvVoltage / 5.0f) * attenuverterValue;
-        }
-        // Clamp the modulated rate to the original knob's log range
-        modulatedClockRate = clamp(modulatedClockRate, log2f(0.1f), log2f(1000.f));
-        float clockFreq = powf(2.f, modulatedClockRate);
-        clockPhase += clockFreq * args.sampleTime;
-        if (clockPhase >= 1.f) { clockTick = true; clockPhase -= floorf(clockPhase); }
-        clockInputState = clockPhase < 0.5f;
-        outputs[CLOCK_OUTPUT].setVoltage(clockInputState ? 10.f : 0.f);
-    } else { // External Clock
-        if (clockTrigger.process(inputs[CLOCK_INPUT].getVoltage())) { clockTick = true; }
-        clockInputState = inputs[CLOCK_INPUT].getVoltage() >= 1.f;
-        outputs[CLOCK_OUTPUT].setVoltage(inputs[CLOCK_INPUT].getVoltage());
-    }
-    
-    if (clockTick && isRunning) {
+    const bool external = params[CLOCK_MODE_PARAM].getValue() >= 0.5f;
+    const bool tick = processClock(args, external);
+    const bool autoRun = params[RUN_MODE_PARAM].getValue() < 0.5f;
+    // An external start plays bit 1 immediately, even if the clock rises too.
+    // Internal starts stay quantized to the next internal clock edge.
+    const bool play = (autoRun || singleCycleActive) && (tick || (external && start));
+    const float lengthCV = inputs[WORD_LENGTH_CV_INPUT].getVoltage();
+    const int length = int(clamp(std::round(params[WORD_LENGTH_PARAM].getValue())
+        + std::round(lengthCV * 1.5f), 1.f, 16.f));
+
+    if (play) {
+        const bool chained = params[MODE_PARAM].getValue() >= 0.5f;
+        const int steps = chained ? 2 * length : length;
+        // When a live edit shortens the sequence past the cursor, wrap in Auto
+        // or finish the current single cycle on its new final bit.
+        const bool finishEarly = nextStep >= steps && !autoRun;
+        if (nextStep >= steps) nextStep = finishEarly ? steps - 1 : 0;
+
         prnState = generatePRN(prnState);
-        currentPrnPatternA = prnState & 0xFFFF; currentPrnPatternB = (prnState >> 16) & 0xFFFF;
-        float prnProbKnobValue = params[PRN_PROB_PARAM].getValue();
-        float prnProbCv = inputs[PRN_PROBABILITY_INPUT].isConnected() ? (inputs[PRN_PROBABILITY_INPUT].getVoltage() / 10.f) : 0.f;
-        float finalPrnProbability = clamp(prnProbKnobValue + prnProbCv, 0.f, 1.f);
-        uint16_t nextStepWordA = 0; uint16_t nextStepWordB = 0;
-        for (int i = 0; i < 16; ++i) {
-            if (random::uniform() < finalPrnProbability) { if (currentPrnPatternA & (1 << i)) nextStepWordA |= (1 << i); }
-            else { if (wordA_switches & (1 << i)) nextStepWordA |= (1 << i); }
-            if (random::uniform() < finalPrnProbability) { if (currentPrnPatternB & (1 << i)) nextStepWordB |= (1 << i); }
-            else { if (wordB_switches & (1 << i)) nextStepWordB |= (1 << i); }
-        }
-        stepFinalWordA = nextStepWordA; stepFinalWordB = nextStepWordB;
+        const float probability = params[PRN_PROB_PARAM].getValue()
+            + inputs[PRN_PROBABILITY_INPUT].getVoltage() / 10.f;
+        latchWords(clamp(probability, 0.f, 1.f));
 
-        // Determine bit states for the current step to trigger gates
-        bool triggerGateA = false;
-        bool triggerGateB = false;
-        int stepInSegmentForGateTrig;
-        bool currentEffectiveInvertA_forGate = params[INVERT_A_PARAM].getValue() > 0.5f;
-        bool currentEffectiveInvertB_forGate = params[INVERT_B_PARAM].getValue() > 0.5f;
-        uint16_t displayWordA_forGate = currentEffectiveInvertA_forGate ? (~stepFinalWordA & 0xFFFF) : stepFinalWordA;
-        uint16_t displayWordB_forGate = currentEffectiveInvertB_forGate ? (~stepFinalWordB & 0xFFFF) : stepFinalWordB;
+        // Keep the sounding bit separate from the cursor for the next edge.
+        bitMask = 1u << (nextStep % length);
+        swapWords = nextStep >= length;
 
-        if (is16BitMode) {
-            stepInSegmentForGateTrig = currentStep % wordLength;
-            if (stepInSegmentForGateTrig < wordLength) {
-                triggerGateA = (displayWordA_forGate & (1 << stepInSegmentForGateTrig)) != 0;
-                triggerGateB = (displayWordB_forGate & (1 << stepInSegmentForGateTrig)) != 0;
-            }
-        } else { // 32-bit mode
-            stepInSegmentForGateTrig = currentStep % wordLength;
-            bool firstHalf_forGate = (currentStep / wordLength) % 2 == 0;
-            if (stepInSegmentForGateTrig < wordLength) {
-                if (firstHalf_forGate) {
-                    triggerGateA = (displayWordA_forGate & (1 << stepInSegmentForGateTrig)) != 0;
-                    triggerGateB = (displayWordB_forGate & (1 << stepInSegmentForGateTrig)) != 0;
-                } else {
-                    triggerGateA = (displayWordB_forGate & (1 << stepInSegmentForGateTrig)) != 0;
-                    triggerGateB = (displayWordA_forGate & (1 << stepInSegmentForGateTrig)) != 0;
-                }
-            }
-        }
-        if (triggerGateA) wordAGatePulse.trigger(0.001f);
-        if (triggerGateB) wordBGatePulse.trigger(0.001f);
-
-        if (currentStep == 0) { firstBitPulse.trigger(0.001f); }
-        int effectiveSequenceLength = is16BitMode ? wordLength : (wordLength * 2);
-        if (currentStep == effectiveSequenceLength - 1) { lastBitPulse.trigger(0.001f); if (forceSingleCycle) { singleCycleComplete = true; } }
-        advanceSequence();
-    }
-
-    // Output Generation Block
-    bool bitA_out = false; bool bitB_out = false; int stepInCurrentSegment = 0;
-    bool currentEffectiveInvertA = params[INVERT_A_PARAM].getValue() > 0.5f;
-    bool currentEffectiveInvertB = params[INVERT_B_PARAM].getValue() > 0.5f;
-    uint16_t displayWordA = currentEffectiveInvertA ? (~stepFinalWordA & 0xFFFF) : stepFinalWordA;
-    uint16_t displayWordB = currentEffectiveInvertB ? (~stepFinalWordB & 0xFFFF) : stepFinalWordB;
-
-    if (is16BitMode) {
-        stepInCurrentSegment = currentStep % wordLength;
-        if (stepInCurrentSegment < wordLength) {
-            bitA_out = (displayWordA & (1 << stepInCurrentSegment)) != 0;
-            bitB_out = (displayWordB & (1 << stepInCurrentSegment)) != 0;
-        }
-    } else { // 32-bit mode
-        stepInCurrentSegment = currentStep % wordLength;
-        bool firstHalf = (currentStep / wordLength) % 2 == 0;
-        if (stepInCurrentSegment < wordLength) {
-            if (firstHalf) {
-                bitA_out = (displayWordA & (1 << stepInCurrentSegment)) != 0;
-                bitB_out = (displayWordB & (1 << stepInCurrentSegment)) != 0;
-            } else {
-                bitA_out = (displayWordB & (1 << stepInCurrentSegment)) != 0;
-                bitB_out = (displayWordA & (1 << stepInCurrentSegment)) != 0;
-            }
+        // A retrigger or an audio-rate clock can arrive before 1 ms elapses.
+        // Never carry a pulse from the previous bit into a rest.
+        clearPulses();
+        if (nextStep == 0 && !finishEarly) firstBitPulse.trigger();
+        ++nextStep;
+        if (nextStep == steps) {
+            lastBitPulse.trigger();
+            nextStep = 0;
+            singleCycleActive = false;
         }
     }
-    
-    // RZ/NRZ logic removed here
-    outputs[WORD_A_CV_OUTPUT].setVoltage(bitA_out ? 10.f : 0.f);    // CV A output
-    outputs[WORD_B_CV_OUTPUT].setVoltage(bitB_out ? 10.f : 0.f);    // CV B output
-    outputs[WORD_A_GATE_OUTPUT].setVoltage(wordAGatePulse.process(args.sampleTime) ? 10.f : 0.f); // Gate A output
-    outputs[WORD_B_GATE_OUTPUT].setVoltage(wordBGatePulse.process(args.sampleTime) ? 10.f : 0.f); // Gate B output
 
+    // Inversion is live. Both outputs read the same latched bit and word.
+    const uint16_t displayA = params[INVERT_A_PARAM].getValue() > 0.5f ? ~wordA : wordA;
+    const uint16_t displayB = params[INVERT_B_PARAM].getValue() > 0.5f ? ~wordB : wordB;
+    const bool a = ((swapWords ? displayB : displayA) & bitMask) != 0;
+    const bool b = ((swapWords ? displayA : displayB) & bitMask) != 0;
+    if (play && a) wordAGatePulse.trigger();
+    if (play && b) wordBGatePulse.trigger();
+    outputs[WORD_A_CV_OUTPUT].setVoltage(a ? 10.f : 0.f);
+    outputs[WORD_B_CV_OUTPUT].setVoltage(b ? 10.f : 0.f);
+    outputs[WORD_A_GATE_OUTPUT].setVoltage(wordAGatePulse.process(args.sampleTime) ? 10.f : 0.f);
+    outputs[WORD_B_GATE_OUTPUT].setVoltage(wordBGatePulse.process(args.sampleTime) ? 10.f : 0.f);
     outputs[FIRST_BIT_OUTPUT].setVoltage(firstBitPulse.process(args.sampleTime) ? 10.f : 0.f);
     outputs[LAST_BIT_OUTPUT].setVoltage(lastBitPulse.process(args.sampleTime) ? 10.f : 0.f);
-    
+
     for (int i = 0; i < 16; ++i) {
-        if (i >= wordLength) { lights[BIT_A_LIGHTS + i].setBrightness(0.1f); lights[BIT_B_LIGHTS + i].setBrightness(0.1f); }
-        else { lights[BIT_A_LIGHTS + i].setBrightness((displayWordA & (1 << i)) ? 1.f : 0.f); lights[BIT_B_LIGHTS + i].setBrightness((displayWordB & (1 << i)) ? 1.f : 0.f); }
+        lights[BIT_A_LIGHTS + i].setBrightness(i >= length ? 0.1f : float((displayA >> i) & 1));
+        lights[BIT_B_LIGHTS + i].setBrightness(i >= length ? 0.1f : float((displayB >> i) & 1));
     }
-}
-
-void WordGenerator::advanceSequence() {
-    int wordLen = std::max(1, (int)std::round(params[WORD_LENGTH_PARAM].getValue())); // Re-read for safety, though wordLength from process() could be passed
-    bool is16Bit = params[MODE_PARAM].getValue() < 0.5f;
-    int runModeVal = std::round(params[RUN_MODE_PARAM].getValue());
-    if ((runModeVal == 1 || forceSingleCycle) && singleCycleComplete) { return; }
-    currentStep++;
-    int effectiveSeqLen = is16Bit ? wordLen : (wordLen * 2);
-    if (currentStep >= effectiveSeqLen) { currentStep = 0; }
-}
-
-uint8_t WordGenerator::computeOutputByte(uint16_t word, int startBit) {
-    uint8_t result = 0;
-    for (int i = 0; i < 8; i++) { if (word & (1 << (startBit + i))) { result |= (1 << i); } }
-    return result;
 }
 
 uint32_t WordGenerator::generatePRN(uint32_t state) {
