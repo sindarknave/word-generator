@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="8.2mm" height="5.2mm" viewBox="0 0 8.2 5.2">
+<defs><linearGradient id="slot" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0" stop-color="#494949"/><stop offset="0.5" stop-color="#c9c5b5"/><stop offset="1" stop-color="#e5e1d6"/></linearGradient></defs>
+  <rect x="0.05" y="0.28" width="8.1" height="4.64" rx="0.37" fill="url(#slot)"/>
+  <rect x="0.26" y="0.53" width="7.68" height="4.05" rx="0.24" fill="#131411"/>
+  <rect x="0.56" y="0.74" width="7.05" height="3.47" rx="0.18" fill="#292922"/>
+  <rect x="0.3" y="0.63" width="4.57" height="4.26" rx="0.24" fill="#0d0f0d"/>
+<defs><linearGradient id="toggle" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0" stop-color="#42423b"/><stop offset="0.5" stop-color="#1e1f1a"/><stop offset="1" stop-color="#11110e"/></linearGradient></defs>
+  <rect x="0.3" y="0.38" width="4.57" height="3.8" rx="0.25" fill="url(#toggle)"/>
+  <path d="M1.61 0.7L1.61 3.95" stroke="#59574d" stroke-width="0.14" fill="none"/>
+  <path d="M2.28 0.7L2.28 3.95" stroke="#59574d" stroke-width="0.14" fill="none"/>
+  <path d="M2.95 0.7L2.95 3.95" stroke="#59574d" stroke-width="0.14" fill="none"/>
+  <path d="M3.62 0.7L3.62 3.95" stroke="#59574d" stroke-width="0.14" fill="none"/>
+  <rect x="0.76" y="0.89" width="0.48" height="2.85" rx="0.04" fill="#fff8e9"/>
+</svg>

@@ -1,4 +1,5 @@
 #include "WordGenerator.hpp"
+#include "PanelControls.hpp"
 
 using namespace rack;
 
@@ -204,69 +205,58 @@ struct WordGeneratorWidget : ModuleWidget {
     WordGeneratorWidget(WG* module) {
         setModule(module);
         setPanel(createPanel(asset::plugin(pluginInstance, "res/WordGenerator.svg")));
-
         for (float x : {RACK_GRID_WIDTH, box.size.x - 2 * RACK_GRID_WIDTH}) {
             for (float y : {0.f, RACK_GRID_HEIGHT - RACK_GRID_WIDTH})
                 addChild(createWidget<ScrewSilver>(Vec(x, y)));
         }
 
-        // Panel coordinates are in mm, measured from the upper left.
+        // All control centers are in millimeters from the top left of the panel.
         auto pos = [](float x, float y) { return mm2px(Vec(x, y)); };
-        auto toggle = [&](float x, float y, int id) {
-            addParam(createParamCentered<CKSS>(pos(x, y), module, id));
+        addParam(createParamCentered<instrument::Source>(pos(101.35f, 13.16f), module, WG::CLOCK_MODE_PARAM));
+        addParam(createParamCentered<instrument::Cycle>(pos(128.65f, 13.16f), module, WG::RUN_MODE_PARAM));
+        addParam(createParamCentered<instrument::Dial>(pos(16.76f, 34.05f), module, WG::CLOCK_RATE_PARAM));
+        addParam(createParamCentered<instrument::WordLength>(pos(101.6f, 31.98f), module, WG::WORD_LENGTH_PARAM));
+        addParam(createParamCentered<instrument::Start>(pos(186.43f, 34.06f), module, WG::SINGLE_CYCLE_BUTTON_PARAM));
+
+        addParam(createParamCentered<instrument::Rocker>(pos(16.76f, 55.31f), module, WG::INVERT_A_PARAM));
+        addParam(createParamCentered<instrument::Rocker>(pos(16.76f, 73.68f), module, WG::INVERT_B_PARAM));
+        addParam(createParamCentered<instrument::Paddle>(pos(186.43f, 64.48f), module, WG::MODE_PARAM));
+
+        // The 16 columns coincide with the slider stops. Lamps sit outside the rows.
+        using Lamp = SmallLight<instrument::Amber>;
+        for (int i = 0; i < 16; ++i) {
+            const float x = 35.6 + 8.8 * i;
+            addParam(createParamCentered<instrument::Paddle>(pos(x, 55.31f), module, WG::BIT_A_PARAMS + i));
+            addChild(createLightCentered<Lamp>(pos(x, 48.39f), module, WG::BIT_A_LIGHTS + i));
+            addParam(createParamCentered<instrument::Paddle>(pos(x, 73.68f), module, WG::BIT_B_PARAMS + i));
+            addChild(createLightCentered<Lamp>(pos(x, 80.67f), module, WG::BIT_B_LIGHTS + i));
+        }
+
+        auto input = [&](float x, int id) {
+            addInput(createInputCentered<instrument::Jack>(pos(x, 96.71f), module, id));
         };
-        auto input = [&](float x, float y, int id) {
-            addInput(createInputCentered<PJ301MPort>(pos(x, y), module, id));
+        addParam(createParamCentered<instrument::Trim>(pos(14.66f, 96.79f), module, WG::RATE_ATTEN_PARAM));
+        input(32.04f, WG::RATE_CV_INPUT);
+        input(49.42f, WG::WORD_LENGTH_CV_INPUT);
+        addParam(createParamCentered<instrument::Trim>(pos(66.8f, 96.79f), module, WG::PRN_PROB_PARAM));
+        input(84.18f, WG::PRN_PROBABILITY_INPUT);
+        input(101.56f, WG::MODE_FLIP_TRIGGER_INPUT);
+        input(118.94f, WG::INVERT_A_FLIP_TRIGGER_INPUT);
+        input(136.32f, WG::INVERT_B_FLIP_TRIGGER_INPUT);
+        input(153.7f, WG::CLOCK_INPUT);
+        input(171.08f, WG::RESET_INPUT);
+        input(188.46f, WG::MANUAL_TRIGGER_INPUT);
+
+        auto output = [&](float x, int id) {
+            addOutput(createOutputCentered<instrument::Jack>(pos(x, 113.35f), module, id));
         };
-        auto output = [&](float x, float y, int id) {
-            addOutput(createOutputCentered<PJ301MPort>(pos(x, y), module, id));
-        };
-
-        const float top = 35.5f;
-        const float bottom = 59.f;
-
-        // Clock
-        addParam(createParamCentered<RoundLargeBlackKnob>(pos(14, top), module, WG::CLOCK_RATE_PARAM));
-        addParam(createParamCentered<Trimpot>(pos(31, top), module, WG::RATE_ATTEN_PARAM));
-        input(47, top, WG::RATE_CV_INPUT);
-        toggle(14, bottom, WG::CLOCK_MODE_PARAM);
-        input(31, bottom, WG::CLOCK_INPUT);
-        input(47, bottom, WG::RESET_INPUT);
-
-        // Pattern
-        addParam(createParamCentered<RoundBlackSnapKnob>(pos(67, top), module, WG::WORD_LENGTH_PARAM));
-        input(84, top, WG::WORD_LENGTH_CV_INPUT);
-        toggle(101, top, WG::MODE_PARAM);
-        addParam(createParamCentered<RoundBlackKnob>(pos(67, bottom), module, WG::PRN_PROB_PARAM));
-        input(84, bottom, WG::PRN_PROBABILITY_INPUT);
-        input(101, bottom, WG::MODE_FLIP_TRIGGER_INPUT);
-
-        // Single cycle and run mode
-        addParam(createParamCentered<BefacoPush>(pos(124, top), module, WG::SINGLE_CYCLE_BUTTON_PARAM));
-        input(124, bottom, WG::MANUAL_TRIGGER_INPUT);
-        toggle(148, (top + bottom) / 2, WG::RUN_MODE_PARAM);
-
-        // Timing outputs
-        output(181, top, WG::CLOCK_OUTPUT);
-        output(173, bottom, WG::FIRST_BIT_OUTPUT);
-        output(189, bottom, WG::LAST_BIT_OUTPUT);
-
-        // Each row has four groups of four, with LEDs clear of the switches.
-        auto row = [&](float y, int invert, int flip, int bits, int leds, int cv, int gate) {
-            toggle(19, y, invert);
-            input(31, y, flip);
-            for (int i = 0; i < 16; ++i) {
-                const float x = 43.5f + 30.f * (i / 4) + 7.f * (i % 4);
-                toggle(x, y, bits + i);
-                addChild(createLightCentered<SmallLight<GreenLight>>(pos(x, y + 6.25f), module, leds + i));
-            }
-            output(173, y, cv);
-            output(189, y, gate);
-        };
-        row(87.5f, WG::INVERT_A_PARAM, WG::INVERT_A_FLIP_TRIGGER_INPUT,
-            WG::BIT_A_PARAMS, WG::BIT_A_LIGHTS, WG::WORD_A_CV_OUTPUT, WG::WORD_A_GATE_OUTPUT);
-        row(112.5f, WG::INVERT_B_PARAM, WG::INVERT_B_FLIP_TRIGGER_INPUT,
-            WG::BIT_B_PARAMS, WG::BIT_B_LIGHTS, WG::WORD_B_CV_OUTPUT, WG::WORD_B_GATE_OUTPUT);
+        output(16.91f, WG::CLOCK_OUTPUT);
+        output(42.98f, WG::FIRST_BIT_OUTPUT);
+        output(69.18f, WG::LAST_BIT_OUTPUT);
+        output(96.82f, WG::WORD_A_CV_OUTPUT);
+        output(123.23f, WG::WORD_A_GATE_OUTPUT);
+        output(155.42f, WG::WORD_B_CV_OUTPUT);
+        output(181.82f, WG::WORD_B_GATE_OUTPUT);
     }
 };
 

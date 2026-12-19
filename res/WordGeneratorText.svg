@@ -1,147 +1,221 @@
-<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="203.2mm" height="128.5mm" viewBox="0 0 203.2 128.5">
-  <title>Booga Word Generator</title>
-  <desc>EucQuant, 40 HP. All coordinates are in millimetres. Run convert_svg.sh to outline the type for Rack.</desc>
-  <g id="enamel">
-    <rect x="0" y="0" width="203.2" height="128.5" fill="#f3f0e5"/>
-    <rect x="4" y="12" width="195.2" height="0.7" fill="#1b3036"/>
-    <rect x="163" y="14.5" width="36" height="107.8" fill="#1b3036" rx="1"/>
-    <path d="M56 16 L56 68.5" stroke="#84908a" stroke-width="0.35" fill="none"/>
-    <path d="M112 16 L112 68.5" stroke="#84908a" stroke-width="0.35" fill="none"/>
-    <path d="M4 71.5 L163 71.5" stroke="#1b3036" stroke-width="0.55" fill="none"/>
-    <path d="M163 71.5 L199 71.5" stroke="#8da4a2" stroke-width="0.45" fill="none"/>
-    <path d="M4 97.5 L163 97.5" stroke="#84908a" stroke-width="0.35" fill="none"/>
-    <path d="M163 97.5 L199 97.5" stroke="#8da4a2" stroke-width="0.35" fill="none"/>
-    <path d="M4 122.3 L163 122.3" stroke="#1b3036" stroke-width="0.5" fill="none"/>
-  </g>
-  <g id="nameplate">
-    <path d="M5 9 H8 V6 H11 V9 H13 V6 H15" stroke="#d14a20" stroke-width="0.95" fill="none"/>
-    <text x="17.4" y="9.15" font-family="Space Grotesk" font-size="7.9" font-weight="700" text-anchor="start" fill="#1b3036" letter-spacing="0.27">BOOGA</text>
-    <text x="49.2" y="8.95" font-family="IBM Plex Sans" font-size="5.2" font-weight="700" text-anchor="start" fill="#1b3036" letter-spacing="0.85">WORD GENERATOR</text>
-    <path d="M114 8.8 h2.8 V4.5 h2.8 V8.8 h2.8 V8.8 h2.8 V4.5 h2.8 V4.5 h2.8 V8.8 h2.8 V4.5 h2.8 V8.8 h2.8 V4.5 h2.8 V8.8 h2.8 V8.8 h2.8 V4.5 h2.8 V8.8 h2.8 V8.8 h2.8 V4.5 h2.8 V8.8 h2.8" stroke="#d14a20" stroke-width="0.75" fill="none"/>
-    <text x="190.6" y="8.95" font-family="IBM Plex Sans" font-size="4.9" font-weight="700" text-anchor="end" fill="#1b3036" letter-spacing="0.15">EucQuant</text>
-  </g>
-  <g id="section-titles">
-    <path d="M4.5 18.28 L20.3 18.28" stroke="#84908a" stroke-width="0.36" fill="none"/>
-    <path d="M39.7 18.28 L52.6 18.28" stroke="#84908a" stroke-width="0.36" fill="none"/>
-    <text x="30" y="19.6" font-family="IBM Plex Sans" font-size="4.1" font-weight="700" text-anchor="middle" fill="#d14a20" letter-spacing="0.55">CLOCK</text>
-    <path d="M59.5 18.28 L71.4 18.28" stroke="#84908a" stroke-width="0.36" fill="none"/>
-    <path d="M96.6 18.28 L108.5 18.28" stroke="#84908a" stroke-width="0.36" fill="none"/>
-    <text x="84" y="19.6" font-family="IBM Plex Sans" font-size="4.1" font-weight="700" text-anchor="middle" fill="#d14a20" letter-spacing="0.55">PATTERN</text>
-    <path d="M115.5 18.28 L128 18.28" stroke="#84908a" stroke-width="0.36" fill="none"/>
-    <path d="M146.8 18.28 L159.5 18.28" stroke="#84908a" stroke-width="0.36" fill="none"/>
-    <text x="137.4" y="19.6" font-family="IBM Plex Sans" font-size="4.1" font-weight="700" text-anchor="middle" fill="#d14a20" letter-spacing="0.55">CYCLE</text>
-    <path d="M165.3 18.28 L168.8 18.28" stroke="#8da4a2" stroke-width="0.36" fill="none"/>
-    <path d="M193.2 18.28 L196.7 18.28" stroke="#8da4a2" stroke-width="0.36" fill="none"/>
-    <text x="181" y="19.6" font-family="IBM Plex Sans" font-size="4.1" font-weight="700" text-anchor="middle" fill="#fffdf2" letter-spacing="0.55">OUTPUTS</text>
-  </g>
-  <g id="clock">
-    <text x="14" y="25.5" font-family="IBM Plex Sans" font-size="3.65" font-weight="700" text-anchor="middle" fill="#1b3036">RATE</text>
-    <path d="M9.392 40.433 L8.846 41.017 M8.437 39.323 L7.778 39.776 M7.744 38.034 L7.002 38.334 M7.345 36.626 L6.556 36.759 M7.258 35.164 L6.459 35.125 M7.489 33.719 L6.091 33.336 M8.026 32.357 L7.318 31.985 M8.844 31.143 L8.233 30.627 M9.905 30.134 L9.42 29.498 M11.158 29.377 L10.821 28.652 M12.545 28.909 L12.372 28.128 M15.455 28.909 L15.628 28.128 M16.842 29.377 L17.179 28.652 M18.095 30.134 L18.58 29.498 M19.156 31.143 L19.767 30.627 M19.974 32.357 L20.682 31.985 M20.511 33.719 L21.909 33.336 M20.742 35.164 L21.541 35.125 M20.655 36.626 L21.444 36.759 M20.256 38.034 L20.998 38.334 M19.563 39.323 L20.222 39.776 M18.608 40.433 L19.154 41.017" stroke="#1b3036" stroke-width="0.32" fill="none"/>
-    <path d="M10.564 41.31 L9.826 42.558 M14 28.75 L14 27.3 M17.436 41.31 L18.174 42.558" stroke="#d14a20" stroke-width="0.6" fill="none"/>
-    <text x="7.9" y="44.9" font-family="IBM Plex Sans" font-size="3.2" font-weight="700" text-anchor="middle" fill="#4d605e">0.1</text>
-    <text x="14" y="45" font-family="IBM Plex Sans" font-size="3.2" font-weight="700" text-anchor="middle" fill="#4d605e">Hz</text>
-    <text x="20" y="44.9" font-family="IBM Plex Sans" font-size="3.2" font-weight="700" text-anchor="middle" fill="#4d605e">1k</text>
-    <text x="31" y="25.5" font-family="IBM Plex Sans" font-size="3.65" font-weight="700" text-anchor="middle" fill="#1b3036">DEPTH</text>
-    <path d="M27.224 36.251 L26.439 36.407 M27.443 34.027 L26.704 33.721 M28.861 32.299 L28.417 31.634 M33.139 32.299 L33.583 31.634 M34.557 34.027 L35.296 33.721 M34.776 36.251 L35.561 36.407" stroke="#1b3036" stroke-width="0.32" fill="none"/>
-    <path d="M28.278 38.222 L27.252 39.248 M31 31.65 L31 30.2 M33.722 38.222 L34.748 39.248" stroke="#d14a20" stroke-width="0.6" fill="none"/>
-    <text x="26.4" y="41.8" font-family="IBM Plex Sans" font-size="3.9" font-weight="700" text-anchor="middle" fill="#1b3036">−</text>
-    <text x="35.6" y="41.8" font-family="IBM Plex Sans" font-size="3.9" font-weight="700" text-anchor="middle" fill="#1b3036">+</text>
-    <text x="47" y="25.5" font-family="IBM Plex Sans" font-size="3.65" font-weight="700" text-anchor="middle" fill="#1b3036">RATE CV</text>
-    <text x="14" y="51.3" font-family="IBM Plex Sans" font-size="3.65" font-weight="700" text-anchor="middle" fill="#1b3036">EXT</text>
-    <text x="14" y="67" font-family="IBM Plex Sans" font-size="3.65" font-weight="700" text-anchor="middle" fill="#1b3036">INT</text>
-    <text x="31" y="51.3" font-family="IBM Plex Sans" font-size="3.65" font-weight="700" text-anchor="middle" fill="#1b3036">CLK IN</text>
-    <text x="47" y="51.3" font-family="IBM Plex Sans" font-size="3.65" font-weight="700" text-anchor="middle" fill="#1b3036">RESET</text>
-  </g>
-  <g id="pattern">
-    <text x="67" y="25.5" font-family="IBM Plex Sans" font-size="3.65" font-weight="700" text-anchor="middle" fill="#1b3036">LENGTH</text>
-    <path d="M62.639 39.092 L62.022 39.601 M61.676 37.392 L60.922 37.659 M61.35 35.465 L60.55 35.459 M61.7 33.542 L60.95 33.264 M62.685 31.853 L61.577 30.917 M64.185 30.601 L63.787 29.907 M66.023 29.935 L65.884 29.147 M67.977 29.935 L68.116 29.147 M69.815 30.601 L70.213 29.907 M71.315 31.853 L72.423 30.917 M72.3 33.542 L73.05 33.264 M72.65 35.465 L73.45 35.459 M72.324 37.392 L73.078 37.659 M71.361 39.092 L71.978 39.601" stroke="#1b3036" stroke-width="0.32" fill="none"/>
-    <path d="M64.124 40.363 L63.386 41.611 M69.876 40.363 L70.614 41.611" stroke="#d14a20" stroke-width="0.6" fill="none"/>
-    <text x="62.2" y="44" font-family="IBM Plex Sans" font-size="3.2" font-weight="700" text-anchor="middle" fill="#4d605e">1</text>
-    <text x="72.3" y="44" font-family="IBM Plex Sans" font-size="3.2" font-weight="700" text-anchor="middle" fill="#4d605e">16</text>
-    <text x="84" y="25.5" font-family="IBM Plex Sans" font-size="3.65" font-weight="700" text-anchor="middle" fill="#1b3036">LEN CV</text>
-    <text x="101" y="25.5" font-family="IBM Plex Sans" font-size="3.65" font-weight="700" text-anchor="middle" fill="#1b3036">32 BIT</text>
-    <text x="101" y="44" font-family="IBM Plex Sans" font-size="3.65" font-weight="700" text-anchor="middle" fill="#1b3036">16 BIT</text>
-    <text x="67" y="50.5" font-family="IBM Plex Sans" font-size="3.65" font-weight="700" text-anchor="middle" fill="#1b3036">PRN</text>
-    <path d="M62.718 62.686 L62.112 63.208 M61.763 61.121 L61.022 61.421 M61.36 59.333 L60.561 59.38 M61.55 57.509 L60.152 57.127 M62.315 55.843 L61.651 55.396 M63.572 54.509 L63.087 53.873 M65.191 53.647 L64.935 52.89 M68.809 53.647 L69.065 52.89 M70.428 54.509 L70.913 53.873 M71.685 55.843 L72.349 55.396 M72.45 57.509 L73.848 57.127 M72.64 59.333 L73.439 59.38 M72.237 61.121 L72.978 61.421 M71.282 62.686 L71.888 63.208" stroke="#1b3036" stroke-width="0.32" fill="none"/>
-    <path d="M64.124 63.863 L63.386 65.111 M67 53.35 L67 51.9 M69.876 63.863 L70.614 65.111" stroke="#d14a20" stroke-width="0.6" fill="none"/>
-    <text x="61.8" y="67.9" font-family="IBM Plex Sans" font-size="3.2" font-weight="700" text-anchor="middle" fill="#4d605e">0</text>
-    <text x="73.25" y="67.9" font-family="IBM Plex Sans" font-size="3.2" font-weight="700" text-anchor="middle" fill="#4d605e">100%</text>
-    <text x="84" y="51.3" font-family="IBM Plex Sans" font-size="3.65" font-weight="700" text-anchor="middle" fill="#1b3036">PRN CV</text>
-    <text x="101" y="51.3" font-family="IBM Plex Sans" font-size="3.65" font-weight="700" text-anchor="middle" fill="#1b3036">FLIP</text>
-    <path d="M101 45.8 L101 47.3" stroke="#84908a" stroke-width="0.45" fill="none"/>
-  </g>
-  <g id="cycle">
-    <text x="124" y="25.5" font-family="IBM Plex Sans" font-size="3.65" font-weight="700" text-anchor="middle" fill="#1b3036">START</text>
-    <text x="124" y="51.3" font-family="IBM Plex Sans" font-size="3.65" font-weight="700" text-anchor="middle" fill="#1b3036">TRIG IN</text>
-    <path d="M124 42 L124 47" stroke="#84908a" stroke-width="0.45" fill="none"/>
-    <text x="148" y="40" font-family="IBM Plex Sans" font-size="3.65" font-weight="700" text-anchor="middle" fill="#1b3036">SINGLE</text>
-    <text x="148" y="56.4" font-family="IBM Plex Sans" font-size="3.65" font-weight="700" text-anchor="middle" fill="#1b3036">AUTO</text>
-    <path d="M140.5 33 h4.5 v-4.5 h6 v4.5 h4.5" stroke="#d14a20" stroke-width="0.58" fill="none"/>
-    <path d="M140.5 65 h1.5 v-4.5 h2.4 v4.5 h2.4 v-4.5 h2.4 v4.5 h2.4 v-4.5 h2.4 v4.5 h1.5" stroke="#d14a20" stroke-width="0.58" fill="none"/>
-  </g>
-  <g id="timing-outputs">
-    <text x="181" y="25.5" font-family="IBM Plex Sans" font-size="3.65" font-weight="700" text-anchor="middle" fill="#fffdf2">CLOCK</text>
-    <text x="173" y="51.3" font-family="IBM Plex Sans" font-size="3.65" font-weight="700" text-anchor="middle" fill="#fffdf2">FIRST</text>
-    <text x="189" y="51.3" font-family="IBM Plex Sans" font-size="3.65" font-weight="700" text-anchor="middle" fill="#fffdf2">LAST</text>
-    <path d="M166.6 37 H169 V34 H172 V37 H174.4 M187.6 37 H190 V34 H193 V37 H195.4" stroke="#8da4a2" stroke-width="0.52" fill="none"/>
-  </g>
-  <g id="word-A">
-    <rect x="4.25" y="81.9" width="9.5" height="11.2" fill="#d14a20" rx="0.7"/>
-    <text x="9" y="90.05" font-family="Space Grotesk" font-size="7.45" font-weight="700" text-anchor="middle" fill="#fffdf2">A</text>
-    <text x="19.5" y="81.1" font-family="IBM Plex Sans" font-size="3.4" font-weight="700" text-anchor="middle" fill="#1b3036">INV</text>
-    <text x="19.5" y="94.95" font-family="IBM Plex Sans" font-size="3.1" font-weight="700" text-anchor="middle" fill="#4d605e">NORM</text>
-    <text x="31" y="81.1" font-family="IBM Plex Sans" font-size="3.4" font-weight="700" text-anchor="middle" fill="#1b3036">FLIP</text>
-    <path d="M37.35 77.5 L37.35 95.75" stroke="#84908a" stroke-width="0.35" fill="none"/>
-    <text x="43.5" y="81.4" font-family="IBM Plex Sans" font-size="3.95" font-weight="700" text-anchor="middle" fill="#1b3036">1</text>
-    <text x="50.5" y="81.4" font-family="IBM Plex Sans" font-size="3.95" font-weight="700" text-anchor="middle" fill="#1b3036">2</text>
-    <text x="57.5" y="81.4" font-family="IBM Plex Sans" font-size="3.95" font-weight="700" text-anchor="middle" fill="#1b3036">3</text>
-    <text x="64.5" y="81.4" font-family="IBM Plex Sans" font-size="3.95" font-weight="700" text-anchor="middle" fill="#1b3036">4</text>
-    <path d="M69 78.5 L69 95" stroke="#b7c0b8" stroke-width="0.32" fill="none"/>
-    <text x="73.5" y="81.4" font-family="IBM Plex Sans" font-size="3.95" font-weight="700" text-anchor="middle" fill="#1b3036">5</text>
-    <text x="80.5" y="81.4" font-family="IBM Plex Sans" font-size="3.95" font-weight="700" text-anchor="middle" fill="#1b3036">6</text>
-    <text x="87.5" y="81.4" font-family="IBM Plex Sans" font-size="3.95" font-weight="700" text-anchor="middle" fill="#1b3036">7</text>
-    <text x="94.5" y="81.4" font-family="IBM Plex Sans" font-size="3.95" font-weight="700" text-anchor="middle" fill="#1b3036">8</text>
-    <path d="M99 78.5 L99 95" stroke="#b7c0b8" stroke-width="0.32" fill="none"/>
-    <text x="103.5" y="81.4" font-family="IBM Plex Sans" font-size="3.95" font-weight="700" text-anchor="middle" fill="#1b3036">9</text>
-    <text x="110.5" y="81.4" font-family="IBM Plex Sans" font-size="3.95" font-weight="700" text-anchor="middle" fill="#1b3036">10</text>
-    <text x="117.5" y="81.4" font-family="IBM Plex Sans" font-size="3.95" font-weight="700" text-anchor="middle" fill="#1b3036">11</text>
-    <text x="124.5" y="81.4" font-family="IBM Plex Sans" font-size="3.95" font-weight="700" text-anchor="middle" fill="#1b3036">12</text>
-    <path d="M129 78.5 L129 95" stroke="#b7c0b8" stroke-width="0.32" fill="none"/>
-    <text x="133.5" y="81.4" font-family="IBM Plex Sans" font-size="3.95" font-weight="700" text-anchor="middle" fill="#1b3036">13</text>
-    <text x="140.5" y="81.4" font-family="IBM Plex Sans" font-size="3.95" font-weight="700" text-anchor="middle" fill="#1b3036">14</text>
-    <text x="147.5" y="81.4" font-family="IBM Plex Sans" font-size="3.95" font-weight="700" text-anchor="middle" fill="#1b3036">15</text>
-    <text x="154.5" y="81.4" font-family="IBM Plex Sans" font-size="3.95" font-weight="700" text-anchor="middle" fill="#1b3036">16</text>
-    <text x="173" y="81.1" font-family="IBM Plex Sans" font-size="3.55" font-weight="700" text-anchor="middle" fill="#fffdf2">CV A</text>
-    <text x="189" y="81.1" font-family="IBM Plex Sans" font-size="3.55" font-weight="700" text-anchor="middle" fill="#fffdf2">GATE A</text>
-  </g>
-  <g id="word-B">
-    <rect x="4.25" y="106.9" width="9.5" height="11.2" fill="#d14a20" rx="0.7"/>
-    <text x="9" y="115.05" font-family="Space Grotesk" font-size="7.45" font-weight="700" text-anchor="middle" fill="#fffdf2">B</text>
-    <text x="19.5" y="106.1" font-family="IBM Plex Sans" font-size="3.4" font-weight="700" text-anchor="middle" fill="#1b3036">INV</text>
-    <text x="19.5" y="119.95" font-family="IBM Plex Sans" font-size="3.1" font-weight="700" text-anchor="middle" fill="#4d605e">NORM</text>
-    <text x="31" y="106.1" font-family="IBM Plex Sans" font-size="3.4" font-weight="700" text-anchor="middle" fill="#1b3036">FLIP</text>
-    <path d="M37.35 102.5 L37.35 120.75" stroke="#84908a" stroke-width="0.35" fill="none"/>
-    <text x="43.5" y="106.4" font-family="IBM Plex Sans" font-size="3.95" font-weight="700" text-anchor="middle" fill="#1b3036">1</text>
-    <text x="50.5" y="106.4" font-family="IBM Plex Sans" font-size="3.95" font-weight="700" text-anchor="middle" fill="#1b3036">2</text>
-    <text x="57.5" y="106.4" font-family="IBM Plex Sans" font-size="3.95" font-weight="700" text-anchor="middle" fill="#1b3036">3</text>
-    <text x="64.5" y="106.4" font-family="IBM Plex Sans" font-size="3.95" font-weight="700" text-anchor="middle" fill="#1b3036">4</text>
-    <path d="M69 103.5 L69 120" stroke="#b7c0b8" stroke-width="0.32" fill="none"/>
-    <text x="73.5" y="106.4" font-family="IBM Plex Sans" font-size="3.95" font-weight="700" text-anchor="middle" fill="#1b3036">5</text>
-    <text x="80.5" y="106.4" font-family="IBM Plex Sans" font-size="3.95" font-weight="700" text-anchor="middle" fill="#1b3036">6</text>
-    <text x="87.5" y="106.4" font-family="IBM Plex Sans" font-size="3.95" font-weight="700" text-anchor="middle" fill="#1b3036">7</text>
-    <text x="94.5" y="106.4" font-family="IBM Plex Sans" font-size="3.95" font-weight="700" text-anchor="middle" fill="#1b3036">8</text>
-    <path d="M99 103.5 L99 120" stroke="#b7c0b8" stroke-width="0.32" fill="none"/>
-    <text x="103.5" y="106.4" font-family="IBM Plex Sans" font-size="3.95" font-weight="700" text-anchor="middle" fill="#1b3036">9</text>
-    <text x="110.5" y="106.4" font-family="IBM Plex Sans" font-size="3.95" font-weight="700" text-anchor="middle" fill="#1b3036">10</text>
-    <text x="117.5" y="106.4" font-family="IBM Plex Sans" font-size="3.95" font-weight="700" text-anchor="middle" fill="#1b3036">11</text>
-    <text x="124.5" y="106.4" font-family="IBM Plex Sans" font-size="3.95" font-weight="700" text-anchor="middle" fill="#1b3036">12</text>
-    <path d="M129 103.5 L129 120" stroke="#b7c0b8" stroke-width="0.32" fill="none"/>
-    <text x="133.5" y="106.4" font-family="IBM Plex Sans" font-size="3.95" font-weight="700" text-anchor="middle" fill="#1b3036">13</text>
-    <text x="140.5" y="106.4" font-family="IBM Plex Sans" font-size="3.95" font-weight="700" text-anchor="middle" fill="#1b3036">14</text>
-    <text x="147.5" y="106.4" font-family="IBM Plex Sans" font-size="3.95" font-weight="700" text-anchor="middle" fill="#1b3036">15</text>
-    <text x="154.5" y="106.4" font-family="IBM Plex Sans" font-size="3.95" font-weight="700" text-anchor="middle" fill="#1b3036">16</text>
-    <text x="173" y="106.1" font-family="IBM Plex Sans" font-size="3.55" font-weight="700" text-anchor="middle" fill="#fffdf2">CV B</text>
-    <text x="189" y="106.1" font-family="IBM Plex Sans" font-size="3.55" font-weight="700" text-anchor="middle" fill="#fffdf2">GATE B</text>
-  </g>
+<defs><linearGradient id="slab" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0" stop-color="#f0ecda"/><stop offset="0.5" stop-color="#e7e2cf"/><stop offset="1" stop-color="#d6d1be"/></linearGradient></defs>
+  <rect x="0" y="0" width="203.2" height="128.5" rx="0" fill="url(#slab)"/>
+<defs><linearGradient id="rails" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0" stop-color="#48463f"/><stop offset="1" stop-color="#4d4a40"/></linearGradient></defs>
+<defs><linearGradient id="gripL" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0" stop-color="#48463f"/><stop offset="1" stop-color="#efecdf"/></linearGradient></defs>
+<defs><linearGradient id="gripR" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0" stop-color="#c3bfb1"/><stop offset="1" stop-color="#4d4a40"/></linearGradient></defs>
+<defs><linearGradient id="casing" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0" stop-color="#a49e91"/><stop offset="0.25" stop-color="#f0edde"/><stop offset="0.5" stop-color="#f0ecda"/><stop offset="0.75" stop-color="#f0ecda"/><stop offset="1" stop-color="#736e60"/></linearGradient></defs>
+  <rect x="0" y="0" width="203.2" height="4.85" rx="0" fill="url(#casing)"/>
+<defs><linearGradient id="endcap" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0" stop-color="#756e5d"/><stop offset="0.333" stop-color="#f0ecda"/><stop offset="0.667" stop-color="#f0ecda"/><stop offset="1" stop-color="#a49e91"/></linearGradient></defs>
+  <rect x="0" y="123.9" width="203.2" height="4.6" rx="0" fill="url(#endcap)"/>
+  <rect x="0" y="0" width="4" height="128.5" rx="0" fill="url(#rails)"/>
+  <rect x="0" y="5.65" width="4" height="117.5" rx="1.6" fill="url(#rails)" stroke="#4d4c43" stroke-width="0.18"/>
+  <rect x="0.42" y="6.04" width="1.24" height="116.65" rx="0.58" fill="url(#gripL)"/>
+  <rect x="1.66" y="6.04" width="1.96" height="116.65" rx="0.58" fill="url(#gripR)"/>
+  <path d="M1.6 6.55L1.6 122.15" stroke="#fffdef" stroke-width="0.17" fill="none"/>
+  <rect x="199.2" y="0" width="4" height="128.5" rx="0" fill="url(#rails)"/>
+  <rect x="199.2" y="5.65" width="4" height="117.5" rx="1.6" fill="url(#rails)" stroke="#4d4c43" stroke-width="0.18"/>
+  <rect x="199.62" y="6.04" width="1.24" height="116.65" rx="0.58" fill="url(#gripL)"/>
+  <rect x="200.86" y="6.04" width="1.96" height="116.65" rx="0.58" fill="url(#gripR)"/>
+  <path d="M200.8 6.55L200.8 122.15" stroke="#fffdef" stroke-width="0.17" fill="none"/>
+  <path d="M4 5.12L199.2 5.12" stroke="#f2f1e6" stroke-width="0.23" fill="none"/>
+  <path d="M4 123.6L199.2 123.6" stroke="#f8f3de" stroke-width="0.26" fill="none"/>
+<g transform="translate(8.35 7.96) scale(1.175)">
+<g transform="translate(0 0) scale(1)">
+  <rect x="0" y="0" width="11.8" height="8.7" rx="0.35" fill="#114874"/>
+  <path d="M1 5.1 h1.5 l1.06 -3.2 H5.3 L3.7 6.7 h1.95 l1.3 -4.15 h2.38 L8.5 5.1 H10.9" stroke="#f5f2df" stroke-width="0.87" fill="none" stroke-linejoin="miter"/>
+</g>
+  <text x="14.05" y="3.71" font-family="Nimbus Sans" font-weight="700" font-size="3.61" fill="#232620" letter-spacing="0.095" text-anchor="start">BOOGA  WORD GENERATOR</text>
+  <text x="14.33" y="8.15" font-family="Nimbus Sans" font-weight="400" font-size="3.08" fill="#232620" letter-spacing="1.58" text-anchor="start">EUCQUANT</text>
+</g>
+  <rect x="87.32" y="6.32" width="55.36" height="13.68" rx="0.47" fill="none" stroke="#393930" stroke-width="0.48"/>
+  <text x="158" y="11.7" font-family="Nimbus Sans" font-weight="700" font-size="3.13" fill="#232620" letter-spacing="0.095" text-anchor="end">CV</text>
+  <text x="158" y="18.05" font-family="Nimbus Sans" font-weight="700" font-size="3.13" fill="#232620" letter-spacing="0.095" text-anchor="end">GATE</text>
+  <path d="M160.3 11.9h2.45v-3.7h4.2v3.7h8.4v-3.7h8.4v3.7h4.2v-3.7h4.2v3.7h3.25" stroke="#232620" stroke-width="0.37" fill="none"/>
+  <path d="M160.3 18.24h2.45v-3.7h.85v3.7h11.75v-3.7h.85v3.7h3.35v-3.7h.85v3.7h7.55v-3.7h.85v3.7h6.6" stroke="#232620" stroke-width="0.37" fill="none"/>
+  <path d="M4.1 21.59L199.08 21.59" stroke="#232620" stroke-width="0.36" fill="none"/>
+  <text x="16.76" y="25.77" font-family="Nimbus Sans" font-weight="700" font-size="3.39" fill="#232620" letter-spacing="0.02" text-anchor="middle">RATE (Hz)</text>
+  <path d="M13.133 39.042L12.322 40.158" stroke="#232620" stroke-width="0.45" fill="none"/>
+  <path d="M12.006 37.983L11.443 38.448" stroke="#232620" stroke-width="0.26" fill="none"/>
+  <path d="M11.177 36.677L10.517 36.988" stroke="#232620" stroke-width="0.26" fill="none"/>
+  <path d="M10.699 35.206L9.982 35.343" stroke="#232620" stroke-width="0.26" fill="none"/>
+  <path d="M10.602 33.663L9.874 33.617" stroke="#232620" stroke-width="0.26" fill="none"/>
+  <path d="M10.892 32.143L10.198 31.918" stroke="#232620" stroke-width="0.26" fill="none"/>
+  <path d="M11.55 30.744L10.934 30.353" stroke="#232620" stroke-width="0.26" fill="none"/>
+  <path d="M12.536 29.552L12.037 29.02" stroke="#232620" stroke-width="0.26" fill="none"/>
+  <path d="M13.788 28.643L13.436 28.003" stroke="#232620" stroke-width="0.26" fill="none"/>
+  <path d="M15.226 28.074L15.044 27.367" stroke="#232620" stroke-width="0.26" fill="none"/>
+  <path d="M16.76 27.88L16.76 26.5" stroke="#232620" stroke-width="0.45" fill="none"/>
+  <path d="M18.294 28.074L18.476 27.367" stroke="#232620" stroke-width="0.26" fill="none"/>
+  <path d="M19.732 28.643L20.084 28.003" stroke="#232620" stroke-width="0.26" fill="none"/>
+  <path d="M20.984 29.552L21.483 29.02" stroke="#232620" stroke-width="0.26" fill="none"/>
+  <path d="M21.97 30.744L22.586 30.353" stroke="#232620" stroke-width="0.26" fill="none"/>
+  <path d="M22.628 32.143L23.322 31.918" stroke="#232620" stroke-width="0.26" fill="none"/>
+  <path d="M22.918 33.663L23.646 33.617" stroke="#232620" stroke-width="0.26" fill="none"/>
+  <path d="M22.821 35.206L23.538 35.343" stroke="#232620" stroke-width="0.26" fill="none"/>
+  <path d="M22.343 36.677L23.003 36.988" stroke="#232620" stroke-width="0.26" fill="none"/>
+  <path d="M21.514 37.983L22.077 38.448" stroke="#232620" stroke-width="0.26" fill="none"/>
+  <path d="M20.387 39.042L21.198 40.158" stroke="#232620" stroke-width="0.45" fill="none"/>
+  <text x="9.83" y="41.66" font-family="Nimbus Sans" font-weight="700" font-size="3.12" fill="#232620" letter-spacing="0.015" text-anchor="middle">0.1</text>
+  <text x="23.69" y="41.66" font-family="Nimbus Sans" font-weight="700" font-size="3.12" fill="#232620" letter-spacing="0.015" text-anchor="middle">1k</text>
+  <path d="M29.1 25.158L80.33 25.158" stroke="#232620" stroke-width="0.24" fill="none"/>
+  <path d="M122.87 25.158L174.1 25.158" stroke="#232620" stroke-width="0.24" fill="none"/>
+  <text x="101.6" y="26.44" font-family="Nimbus Sans" font-weight="700" font-size="3.56" fill="#232620" letter-spacing="0.16" text-anchor="middle">WORD LENGTH  (BIT)</text>
+  <path d="M35.6 35.53L35.6 36.38" stroke="#232620" stroke-width="0.27" fill="none"/>
+  <text x="35.6" y="40.78" font-family="Barlow Condensed" font-weight="600" font-size="3.87" fill="#232620" letter-spacing="0.01" text-anchor="middle">1</text>
+  <path d="M44.4 35.53L44.4 36.38" stroke="#232620" stroke-width="0.27" fill="none"/>
+  <text x="44.4" y="40.78" font-family="Barlow Condensed" font-weight="600" font-size="3.87" fill="#232620" letter-spacing="0.01" text-anchor="middle">2</text>
+  <path d="M53.2 35.53L53.2 36.38" stroke="#232620" stroke-width="0.27" fill="none"/>
+  <text x="53.2" y="40.78" font-family="Barlow Condensed" font-weight="600" font-size="3.87" fill="#232620" letter-spacing="0.01" text-anchor="middle">3</text>
+  <path d="M62 35.53L62 36.98" stroke="#232620" stroke-width="0.27" fill="none"/>
+  <text x="62" y="40.78" font-family="Barlow Condensed" font-weight="600" font-size="3.87" fill="#232620" letter-spacing="0.01" text-anchor="middle">4</text>
+  <path d="M70.8 35.53L70.8 36.38" stroke="#232620" stroke-width="0.27" fill="none"/>
+  <text x="70.8" y="40.78" font-family="Barlow Condensed" font-weight="600" font-size="3.87" fill="#232620" letter-spacing="0.01" text-anchor="middle">5</text>
+  <path d="M79.6 35.53L79.6 36.38" stroke="#232620" stroke-width="0.27" fill="none"/>
+  <text x="79.6" y="40.78" font-family="Barlow Condensed" font-weight="600" font-size="3.87" fill="#232620" letter-spacing="0.01" text-anchor="middle">6</text>
+  <path d="M88.4 35.53L88.4 36.38" stroke="#232620" stroke-width="0.27" fill="none"/>
+  <text x="88.4" y="40.78" font-family="Barlow Condensed" font-weight="600" font-size="3.87" fill="#232620" letter-spacing="0.01" text-anchor="middle">7</text>
+  <path d="M97.2 35.53L97.2 36.98" stroke="#232620" stroke-width="0.27" fill="none"/>
+  <text x="97.2" y="40.78" font-family="Barlow Condensed" font-weight="600" font-size="3.87" fill="#232620" letter-spacing="0.01" text-anchor="middle">8</text>
+  <path d="M106 35.53L106 36.38" stroke="#232620" stroke-width="0.27" fill="none"/>
+  <text x="106" y="40.78" font-family="Barlow Condensed" font-weight="600" font-size="3.87" fill="#232620" letter-spacing="0.01" text-anchor="middle">9</text>
+  <path d="M114.8 35.53L114.8 36.38" stroke="#232620" stroke-width="0.27" fill="none"/>
+  <text x="114.8" y="40.78" font-family="Barlow Condensed" font-weight="600" font-size="3.87" fill="#232620" letter-spacing="0.01" text-anchor="middle">10</text>
+  <path d="M123.6 35.53L123.6 36.38" stroke="#232620" stroke-width="0.27" fill="none"/>
+  <text x="123.6" y="40.78" font-family="Barlow Condensed" font-weight="600" font-size="3.87" fill="#232620" letter-spacing="0.01" text-anchor="middle">11</text>
+  <path d="M132.4 35.53L132.4 36.98" stroke="#232620" stroke-width="0.27" fill="none"/>
+  <text x="132.4" y="40.78" font-family="Barlow Condensed" font-weight="600" font-size="3.87" fill="#232620" letter-spacing="0.01" text-anchor="middle">12</text>
+  <path d="M141.2 35.53L141.2 36.38" stroke="#232620" stroke-width="0.27" fill="none"/>
+  <text x="141.2" y="40.78" font-family="Barlow Condensed" font-weight="600" font-size="3.87" fill="#232620" letter-spacing="0.01" text-anchor="middle">13</text>
+  <path d="M150 35.53L150 36.38" stroke="#232620" stroke-width="0.27" fill="none"/>
+  <text x="150" y="40.78" font-family="Barlow Condensed" font-weight="600" font-size="3.87" fill="#232620" letter-spacing="0.01" text-anchor="middle">14</text>
+  <path d="M158.8 35.53L158.8 36.38" stroke="#232620" stroke-width="0.27" fill="none"/>
+  <text x="158.8" y="40.78" font-family="Barlow Condensed" font-weight="600" font-size="3.87" fill="#232620" letter-spacing="0.01" text-anchor="middle">15</text>
+  <path d="M167.6 35.53L167.6 36.98" stroke="#232620" stroke-width="0.27" fill="none"/>
+  <text x="167.6" y="40.78" font-family="Barlow Condensed" font-weight="600" font-size="3.87" fill="#232620" letter-spacing="0.01" text-anchor="middle">16</text>
+  <path d="M4 43.44L199.2 43.44" stroke="#232620" stroke-width="0.26" fill="none"/>
+  <path d="M4 44.14L199.2 44.14" stroke="#232620" stroke-width="0.26" fill="none"/>
+<defs><linearGradient id="face" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0" stop-color="#f4efdd"/><stop offset="1" stop-color="#ece6d3"/></linearGradient></defs>
+  <rect x="4.05" y="44.35" width="195.1" height="40.69" rx="0" fill="url(#face)"/>
+  <text x="9.08" y="56.6" font-family="Nimbus Sans" font-weight="700" font-size="3.89" fill="#232620" letter-spacing="0.03" text-anchor="middle">A</text>
+  <text x="24.32" y="56.6" font-family="Nimbus Sans" font-weight="700" font-size="3.89" fill="#232620" letter-spacing="0.03" text-anchor="middle">A</text>
+  <path d="M22.76 53.03L25.86 53.03" stroke="#232620" stroke-width="0.36" fill="none"/>
+  <text x="16.76" y="50.21" font-family="Nimbus Sans" font-weight="700" font-size="3.56" fill="#232620" letter-spacing="0.18" text-anchor="middle">WORD A</text>
+  <text x="9.08" y="74.97" font-family="Nimbus Sans" font-weight="700" font-size="3.89" fill="#232620" letter-spacing="0.03" text-anchor="middle">B</text>
+  <text x="24.32" y="74.97" font-family="Nimbus Sans" font-weight="700" font-size="3.89" fill="#232620" letter-spacing="0.03" text-anchor="middle">B</text>
+  <path d="M22.76 71.4L25.86 71.4" stroke="#232620" stroke-width="0.36" fill="none"/>
+  <text x="16.76" y="68.58" font-family="Nimbus Sans" font-weight="700" font-size="3.56" fill="#232620" letter-spacing="0.18" text-anchor="middle">WORD B</text>
+  <circle cx="35.6" cy="48.39" r="1.22" fill="#38382e"/>
+  <circle cx="35.6" cy="80.67" r="1.22" fill="#38382e"/>
+  <text x="35.6" y="66.14" font-family="Nimbus Sans" font-weight="700" font-size="4.49" fill="#232620" letter-spacing="0.04" text-anchor="middle">1</text>
+  <circle cx="44.4" cy="48.39" r="1.22" fill="#38382e"/>
+  <circle cx="44.4" cy="80.67" r="1.22" fill="#38382e"/>
+  <text x="44.4" y="66.14" font-family="Nimbus Sans" font-weight="700" font-size="4.49" fill="#232620" letter-spacing="0.04" text-anchor="middle">2</text>
+  <circle cx="53.2" cy="48.39" r="1.22" fill="#38382e"/>
+  <circle cx="53.2" cy="80.67" r="1.22" fill="#38382e"/>
+  <text x="53.2" y="66.14" font-family="Nimbus Sans" font-weight="700" font-size="4.49" fill="#232620" letter-spacing="0.04" text-anchor="middle">3</text>
+  <circle cx="62" cy="48.39" r="1.22" fill="#38382e"/>
+  <circle cx="62" cy="80.67" r="1.22" fill="#38382e"/>
+  <text x="62" y="66.14" font-family="Nimbus Sans" font-weight="700" font-size="4.49" fill="#232620" letter-spacing="0.04" text-anchor="middle">4</text>
+  <circle cx="70.8" cy="48.39" r="1.22" fill="#38382e"/>
+  <circle cx="70.8" cy="80.67" r="1.22" fill="#38382e"/>
+  <text x="70.8" y="66.14" font-family="Nimbus Sans" font-weight="700" font-size="4.49" fill="#232620" letter-spacing="0.04" text-anchor="middle">5</text>
+  <path d="M66.4 46.85L66.4 82.41" stroke="#b4ae9b" stroke-width="0.29" fill="none"/>
+  <circle cx="79.6" cy="48.39" r="1.22" fill="#38382e"/>
+  <circle cx="79.6" cy="80.67" r="1.22" fill="#38382e"/>
+  <text x="79.6" y="66.14" font-family="Nimbus Sans" font-weight="700" font-size="4.49" fill="#232620" letter-spacing="0.04" text-anchor="middle">6</text>
+  <circle cx="88.4" cy="48.39" r="1.22" fill="#38382e"/>
+  <circle cx="88.4" cy="80.67" r="1.22" fill="#38382e"/>
+  <text x="88.4" y="66.14" font-family="Nimbus Sans" font-weight="700" font-size="4.49" fill="#232620" letter-spacing="0.04" text-anchor="middle">7</text>
+  <circle cx="97.2" cy="48.39" r="1.22" fill="#38382e"/>
+  <circle cx="97.2" cy="80.67" r="1.22" fill="#38382e"/>
+  <text x="97.2" y="66.14" font-family="Nimbus Sans" font-weight="700" font-size="4.49" fill="#232620" letter-spacing="0.04" text-anchor="middle">8</text>
+  <circle cx="106" cy="48.39" r="1.22" fill="#38382e"/>
+  <circle cx="106" cy="80.67" r="1.22" fill="#38382e"/>
+  <text x="106" y="66.14" font-family="Nimbus Sans" font-weight="700" font-size="4.49" fill="#232620" letter-spacing="0.04" text-anchor="middle">9</text>
+  <path d="M101.6 46.85L101.6 82.41" stroke="#b4ae9b" stroke-width="0.29" fill="none"/>
+  <circle cx="114.8" cy="48.39" r="1.22" fill="#38382e"/>
+  <circle cx="114.8" cy="80.67" r="1.22" fill="#38382e"/>
+  <text x="114.8" y="66.14" font-family="Nimbus Sans" font-weight="700" font-size="4.49" fill="#232620" letter-spacing="0.04" text-anchor="middle">10</text>
+  <circle cx="123.6" cy="48.39" r="1.22" fill="#38382e"/>
+  <circle cx="123.6" cy="80.67" r="1.22" fill="#38382e"/>
+  <text x="123.6" y="66.14" font-family="Nimbus Sans" font-weight="700" font-size="4.49" fill="#232620" letter-spacing="0.04" text-anchor="middle">11</text>
+  <circle cx="132.4" cy="48.39" r="1.22" fill="#38382e"/>
+  <circle cx="132.4" cy="80.67" r="1.22" fill="#38382e"/>
+  <text x="132.4" y="66.14" font-family="Nimbus Sans" font-weight="700" font-size="4.49" fill="#232620" letter-spacing="0.04" text-anchor="middle">12</text>
+  <circle cx="141.2" cy="48.39" r="1.22" fill="#38382e"/>
+  <circle cx="141.2" cy="80.67" r="1.22" fill="#38382e"/>
+  <text x="141.2" y="66.14" font-family="Nimbus Sans" font-weight="700" font-size="4.49" fill="#232620" letter-spacing="0.04" text-anchor="middle">13</text>
+  <path d="M136.8 46.85L136.8 82.41" stroke="#b4ae9b" stroke-width="0.29" fill="none"/>
+  <circle cx="150" cy="48.39" r="1.22" fill="#38382e"/>
+  <circle cx="150" cy="80.67" r="1.22" fill="#38382e"/>
+  <text x="150" y="66.14" font-family="Nimbus Sans" font-weight="700" font-size="4.49" fill="#232620" letter-spacing="0.04" text-anchor="middle">14</text>
+  <circle cx="158.8" cy="48.39" r="1.22" fill="#38382e"/>
+  <circle cx="158.8" cy="80.67" r="1.22" fill="#38382e"/>
+  <text x="158.8" y="66.14" font-family="Nimbus Sans" font-weight="700" font-size="4.49" fill="#232620" letter-spacing="0.04" text-anchor="middle">15</text>
+  <circle cx="167.6" cy="48.39" r="1.22" fill="#38382e"/>
+  <circle cx="167.6" cy="80.67" r="1.22" fill="#38382e"/>
+  <text x="167.6" y="66.14" font-family="Nimbus Sans" font-weight="700" font-size="4.49" fill="#232620" letter-spacing="0.04" text-anchor="middle">16</text>
+  <path d="M29.32 46.85L29.32 82.41" stroke="#79786c" stroke-width="0.25" fill="none"/>
+  <path d="M173.88 46.85L173.88 82.41" stroke="#79786c" stroke-width="0.25" fill="none"/>
+  <text x="186.43" y="26.5" font-family="Nimbus Sans" font-weight="700" font-size="3.42" fill="#232620" letter-spacing="0.11" text-anchor="middle">START</text>
+  <text x="186.43" y="56.61" font-family="Nimbus Sans" font-weight="700" font-size="3.55" fill="#232620" letter-spacing="0.11" text-anchor="middle">32 BIT</text>
+  <text x="186.43" y="75.1" font-family="Nimbus Sans" font-weight="700" font-size="3.55" fill="#232620" letter-spacing="0.11" text-anchor="middle">16 BIT</text>
+  <path d="M4 85.08L199.2 85.08" stroke="#232620" stroke-width="0.26" fill="none"/>
+  <path d="M4 85.78L199.2 85.78" stroke="#232620" stroke-width="0.26" fill="none"/>
+<defs><linearGradient id="in" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0" stop-color="#dedac9"/><stop offset="1" stop-color="#e3dfcf"/></linearGradient></defs>
+  <rect x="4" y="86" width="195.16" height="17.49" rx="0" fill="url(#in)"/>
+  <path d="M11.78 100.754L10.969 101.871" stroke="#232620" stroke-width="0.45" fill="none"/>
+  <path d="M10 98.304L9.306 98.53" stroke="#232620" stroke-width="0.26" fill="none"/>
+  <path d="M10 95.276L9.306 95.05" stroke="#232620" stroke-width="0.26" fill="none"/>
+  <path d="M11.78 92.826L11.351 92.235" stroke="#232620" stroke-width="0.26" fill="none"/>
+  <path d="M14.66 91.89L14.66 90.51" stroke="#232620" stroke-width="0.45" fill="none"/>
+  <path d="M17.54 92.826L17.969 92.235" stroke="#232620" stroke-width="0.26" fill="none"/>
+  <path d="M19.32 95.276L20.014 95.05" stroke="#232620" stroke-width="0.26" fill="none"/>
+  <path d="M19.32 98.304L20.014 98.53" stroke="#232620" stroke-width="0.26" fill="none"/>
+  <path d="M17.54 100.754L18.351 101.871" stroke="#232620" stroke-width="0.45" fill="none"/>
+  <text x="8.68" y="101.96" font-family="Nimbus Sans" font-weight="700" font-size="3.28" fill="#232620" letter-spacing="0" text-anchor="middle">−</text>
+  <text x="20.64" y="101.96" font-family="Nimbus Sans" font-weight="700" font-size="3.28" fill="#232620" letter-spacing="0" text-anchor="middle">+</text>
+  <text x="14.66" y="89.98" font-family="Nimbus Sans" font-weight="700" font-size="3.32" fill="#232620" letter-spacing="0.03" text-anchor="middle">DEPTH</text>
+  <text x="32.04" y="89.98" font-family="Nimbus Sans" font-weight="700" font-size="3.32" fill="#232620" letter-spacing="0.03" text-anchor="middle">RATE CV</text>
+  <text x="49.42" y="89.98" font-family="Nimbus Sans" font-weight="700" font-size="3.32" fill="#232620" letter-spacing="0.03" text-anchor="middle">LEN CV</text>
+  <path d="M63.92 100.754L63.109 101.871" stroke="#232620" stroke-width="0.45" fill="none"/>
+  <path d="M62.14 98.304L61.446 98.53" stroke="#232620" stroke-width="0.26" fill="none"/>
+  <path d="M62.14 95.276L61.446 95.05" stroke="#232620" stroke-width="0.26" fill="none"/>
+  <path d="M63.92 92.826L63.491 92.235" stroke="#232620" stroke-width="0.26" fill="none"/>
+  <path d="M66.8 91.89L66.8 90.51" stroke="#232620" stroke-width="0.45" fill="none"/>
+  <path d="M69.68 92.826L70.109 92.235" stroke="#232620" stroke-width="0.26" fill="none"/>
+  <path d="M71.46 95.276L72.154 95.05" stroke="#232620" stroke-width="0.26" fill="none"/>
+  <path d="M71.46 98.304L72.154 98.53" stroke="#232620" stroke-width="0.26" fill="none"/>
+  <path d="M69.68 100.754L70.491 101.871" stroke="#232620" stroke-width="0.45" fill="none"/>
+  <text x="60.82" y="101.96" font-family="Nimbus Sans" font-weight="700" font-size="3.28" fill="#232620" letter-spacing="0" text-anchor="middle">0</text>
+  <text x="72.78" y="101.96" font-family="Nimbus Sans" font-weight="700" font-size="3.28" fill="#232620" letter-spacing="0" text-anchor="middle">1</text>
+  <text x="66.8" y="89.98" font-family="Nimbus Sans" font-weight="700" font-size="3.32" fill="#232620" letter-spacing="0.03" text-anchor="middle">PRN</text>
+  <text x="84.18" y="89.98" font-family="Nimbus Sans" font-weight="700" font-size="3.32" fill="#232620" letter-spacing="0.03" text-anchor="middle">PRN CV</text>
+  <text x="101.56" y="89.98" font-family="Nimbus Sans" font-weight="700" font-size="3.32" fill="#232620" letter-spacing="0.03" text-anchor="middle">16/32</text>
+  <text x="118.94" y="89.98" font-family="Nimbus Sans" font-weight="700" font-size="3.32" fill="#232620" letter-spacing="0.03" text-anchor="middle">FLIP A</text>
+  <text x="136.32" y="89.98" font-family="Nimbus Sans" font-weight="700" font-size="3.32" fill="#232620" letter-spacing="0.03" text-anchor="middle">FLIP B</text>
+  <text x="153.7" y="89.98" font-family="Nimbus Sans" font-weight="700" font-size="3.32" fill="#232620" letter-spacing="0.03" text-anchor="middle">CLK IN</text>
+  <text x="171.08" y="89.98" font-family="Nimbus Sans" font-weight="700" font-size="3.32" fill="#232620" letter-spacing="0.03" text-anchor="middle">RESET</text>
+  <text x="188.46" y="89.98" font-family="Nimbus Sans" font-weight="700" font-size="3.32" fill="#232620" letter-spacing="0.03" text-anchor="middle">TRIG IN</text>
+<defs><linearGradient id="back2" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0" stop-color="#cccab9"/><stop offset="1" stop-color="#d7d4c6"/></linearGradient></defs>
+  <rect x="4" y="103.53" width="195.2" height="20.03" rx="0" fill="url(#back2)"/>
+  <path d="M4 103.38L199.2 103.38" stroke="#5f6157" stroke-width="0.41" fill="none"/>
+  <path d="M4 103.82L199.2 103.82" stroke="#fffbed" stroke-width="0.28" fill="none"/>
+  <path d="M8.65 106.198L24.915 106.198" stroke="#232620" stroke-width="0.24" fill="none"/>
+  <path d="M61.135 106.198L77.4 106.198" stroke="#232620" stroke-width="0.24" fill="none"/>
+  <text x="43.025" y="107.4" font-family="Nimbus Sans" font-weight="700" font-size="3.34" fill="#232620" letter-spacing="0.17" text-anchor="middle">SYNCH. OUTPUTS</text>
+  <path d="M84 106.198L98.965 106.198" stroke="#232620" stroke-width="0.24" fill="none"/>
+  <path d="M121.085 106.198L136.05 106.198" stroke="#232620" stroke-width="0.24" fill="none"/>
+  <text x="110.025" y="107.4" font-family="Nimbus Sans" font-weight="700" font-size="3.34" fill="#232620" letter-spacing="0.16" text-anchor="middle">OUTPUT A</text>
+  <path d="M142.6 106.198L157.565 106.198" stroke="#232620" stroke-width="0.24" fill="none"/>
+  <path d="M179.685 106.198L194.65 106.198" stroke="#232620" stroke-width="0.24" fill="none"/>
+  <text x="168.625" y="107.4" font-family="Nimbus Sans" font-weight="700" font-size="3.34" fill="#232620" letter-spacing="0.16" text-anchor="middle">OUTPUT B</text>
+  <text x="16.91" y="122.23" font-family="Nimbus Sans" font-weight="700" font-size="3.28" fill="#232620" letter-spacing="0.025" text-anchor="middle">CLOCK</text>
+  <text x="42.98" y="122.23" font-family="Nimbus Sans" font-weight="700" font-size="3.28" fill="#232620" letter-spacing="0.025" text-anchor="middle">FIRST BIT</text>
+  <text x="69.18" y="122.23" font-family="Nimbus Sans" font-weight="700" font-size="3.28" fill="#232620" letter-spacing="0.025" text-anchor="middle">LAST BIT</text>
+  <text x="96.82" y="122.23" font-family="Nimbus Sans" font-weight="700" font-size="3.28" fill="#232620" letter-spacing="0.025" text-anchor="middle">CV</text>
+  <text x="123.23" y="122.23" font-family="Nimbus Sans" font-weight="700" font-size="3.28" fill="#232620" letter-spacing="0.025" text-anchor="middle">GATE</text>
+  <text x="155.42" y="122.23" font-family="Nimbus Sans" font-weight="700" font-size="3.28" fill="#232620" letter-spacing="0.025" text-anchor="middle">CV</text>
+  <text x="181.82" y="122.23" font-family="Nimbus Sans" font-weight="700" font-size="3.28" fill="#232620" letter-spacing="0.025" text-anchor="middle">GATE</text>
 </svg>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="27.3mm" height="13mm" viewBox="0 0 27.3 13">
+<defs><linearGradient id="cap" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0" stop-color="#67645b"/><stop offset="0.333" stop-color="#393932"/><stop offset="0.667" stop-color="#21211d"/><stop offset="1" stop-color="#151512"/></linearGradient></defs>
+<defs><linearGradient id="ivory" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0" stop-color="#fff9e8"/><stop offset="0.5" stop-color="#fff7dc"/><stop offset="1" stop-color="#e0d8c2"/></linearGradient></defs>
+  <rect x="0" y="0.18" width="27.3" height="12.68" rx="0.36" fill="#272822"/>
+  <rect x="0.47" y="0.61" width="12.71" height="11.37" rx="0.5" fill="#0a0a08"/>
+  <rect x="0.47" y="0.61" width="12.71" height="9.62" rx="0.39" fill="url(#cap)" stroke="#afac9c" stroke-width="0.35"/>
+  <path d="M1.16 1L12.49 1" stroke="#dfdccd" stroke-width="0.17" fill="none"/>
+  <path d="M0.97 10.05L12.7 10.05" stroke="#070708" stroke-width="0.22" fill="none"/>
+  <text x="6.825" y="4.97" font-family="Barlow Condensed" font-weight="700" font-size="3.62" fill="#fff9e4" letter-spacing="0.11" text-anchor="middle">INT</text>
+  <text x="6.825" y="8.71" font-family="Barlow Condensed" font-weight="700" font-size="3.62" fill="#fff9e4" letter-spacing="0.11" text-anchor="middle">CLOCK</text>
+  <rect x="14.12" y="1.17" width="12.71" height="11.37" rx="0.5" fill="#0a0a08"/>
+  <rect x="14.12" y="1.17" width="12.71" height="10.42" rx="0.39" fill="url(#ivory)" stroke="#847e6b" stroke-width="0.35"/>
+  <path d="M14.81 1.56L26.14 1.56" stroke="#ffffff" stroke-width="0.17" fill="none"/>
+  <path d="M14.62 10.61L26.35 10.61" stroke="#aaa18a" stroke-width="0.22" fill="none"/>
+  <text x="20.475" y="5.53" font-family="Barlow Condensed" font-weight="700" font-size="3.62" fill="#262622" letter-spacing="0.11" text-anchor="middle">EXT</text>
+  <text x="20.475" y="9.27" font-family="Barlow Condensed" font-weight="700" font-size="3.62" fill="#262622" letter-spacing="0.11" text-anchor="middle">CLOCK</text>
+</svg>

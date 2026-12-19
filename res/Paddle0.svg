@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="5.5mm" height="9mm" viewBox="0 0 5.5 9">
+<defs><linearGradient id="metal" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0" stop-color="#54514a"/><stop offset="0.333" stop-color="#f3ecd3"/><stop offset="0.667" stop-color="#9c9a88"/><stop offset="1" stop-color="#494841"/></linearGradient></defs>
+<defs><linearGradient id="cap" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0" stop-color="#3b3b34"/><stop offset="0.5" stop-color="#22231f"/><stop offset="1" stop-color="#161512"/></linearGradient></defs>
+  <rect x="0.58" y="0.45" width="4.34" height="8.2" rx="0.46" fill="#6a665c"/>
+  <rect x="0.6" y="0.16" width="4.3" height="8.2" rx="0.38" fill="url(#metal)"/>
+  <rect x="0.85" y="0.41" width="3.8" height="7.7" rx="0.22" fill="#141510"/>
+  <rect x="1.26" y="0.74" width="2.98" height="7" rx="0.2" fill="#24241e"/>
+  <rect x="0.76" y="3.73" width="3.98" height="5.1" rx="0.25" fill="#100e0c"/>
+  <rect x="0.74" y="3.28" width="4.02" height="4.6" rx="0.23" fill="url(#cap)" stroke="#121411" stroke-width="0.13"/>
+  <path d="M1.01 4.09L4.45 4.09" stroke="#0a0c0b" stroke-width="0.3" fill="none"/>
+  <path d="M1.01 3.95L4.45 3.95" stroke="#56544b" stroke-width="0.13" fill="none"/>
+  <path d="M1.01 4.76L4.45 4.76" stroke="#0a0c0b" stroke-width="0.3" fill="none"/>
+  <path d="M1.01 4.62L4.45 4.62" stroke="#56544b" stroke-width="0.13" fill="none"/>
+  <path d="M1.01 5.43L4.45 5.43" stroke="#0a0c0b" stroke-width="0.3" fill="none"/>
+  <path d="M1.01 5.29L4.45 5.29" stroke="#56544b" stroke-width="0.13" fill="none"/>
+  <path d="M1.01 6.1L4.45 6.1" stroke="#0a0c0b" stroke-width="0.3" fill="none"/>
+  <path d="M1.01 5.96L4.45 5.96" stroke="#56544b" stroke-width="0.13" fill="none"/>
+  <rect x="1.02" y="6.81" width="3.45" height="0.52" rx="0.08" fill="#7b7969"/>
+</svg>
