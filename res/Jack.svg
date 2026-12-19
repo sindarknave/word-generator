@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="9.3mm" height="9.3mm" viewBox="0 0 9.3 9.3">
+<defs><linearGradient id="b" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0" stop-color="#4b4a46"/><stop offset="0.2" stop-color="#efede5"/><stop offset="0.4" stop-color="#6a6964"/><stop offset="0.6" stop-color="#a6a493"/><stop offset="0.8" stop-color="#d7d5cd"/><stop offset="1" stop-color="#5f615b"/></linearGradient></defs>
+  <path d="M.215 2.49 L4.65 .025 L9.085 2.49 L9.085 6.81 L4.65 9.275 L.215 6.81 Z" fill="url(#b)" stroke="#4f514a" stroke-width="0.17"/>
+  <circle cx="4.65" cy="4.65" r="4.01" fill="#42443c"/>
+<defs><linearGradient id="h" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0" stop-color="#ebebe2"/><stop offset="0.25" stop-color="#737369"/><stop offset="0.5" stop-color="#f5f6ec"/><stop offset="0.75" stop-color="#82857c"/><stop offset="1" stop-color="#d1cec1"/></linearGradient></defs>
+  <circle cx="4.65" cy="4.65" r="3.87" fill="url(#h)"/>
+  <circle cx="4.65" cy="4.65" r="3.45" fill="#181816"/>
+<defs><linearGradient id="i" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0" stop-color="#fffff5"/><stop offset="0.333" stop-color="#d5d6ce"/><stop offset="0.667" stop-color="#929189"/><stop offset="1" stop-color="#e3ddd2"/></linearGradient></defs>
+  <circle cx="4.65" cy="4.65" r="3.19" fill="url(#i)"/>
+  <circle cx="4.65" cy="4.65" r="2.65" fill="#1a1b19"/>
+  <circle cx="4.65" cy="4.65" r="2.25" fill="#050604"/>
+  <path d="M3.07 6.03 Q4.58 7.35 6.19 6.04" stroke="#383934" stroke-width="0.28" fill="none"/>
+</svg>

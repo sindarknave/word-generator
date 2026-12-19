@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="11.3mm" height="11.3mm" viewBox="0 0 11.3 11.3">
+<defs><linearGradient id="chrome" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0" stop-color="#30322e"/><stop offset="0.25" stop-color="#ceccc2"/><stop offset="0.5" stop-color="#86867a"/><stop offset="0.75" stop-color="#f5eee2"/><stop offset="1" stop-color="#494841"/></linearGradient></defs>
+  <circle cx="5.65" cy="5.65" r="5.54" fill="url(#chrome)"/>
+  <circle cx="5.65" cy="5.65" r="4.88" fill="#373632"/>
+<defs><linearGradient id="base" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0" stop-color="#b4aea2"/><stop offset="0.5" stop-color="#f0ece3"/><stop offset="1" stop-color="#838278"/></linearGradient></defs>
+  <circle cx="5.65" cy="5.65" r="4.53" fill="url(#base)"/>
+  <circle cx="5.65" cy="5.65" r="4.16" fill="#59391e"/>
+<defs><linearGradient id="glass" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0" stop-color="#ffdf86"/><stop offset="0.333" stop-color="#ffb149"/><stop offset="0.667" stop-color="#ea792c"/><stop offset="1" stop-color="#bf4c10"/></linearGradient></defs>
+  <circle cx="5.65" cy="5.6" r="3.95" fill="url(#glass)"/>
+<defs><linearGradient id="top" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0" stop-color="#fff4c2"/><stop offset="0.333" stop-color="#ffd784"/><stop offset="0.667" stop-color="#ffb85e"/><stop offset="1" stop-color="#fb9632"/></linearGradient></defs>
+  <circle cx="5.65" cy="5.38" r="3.52" fill="url(#top)"/>
+  <ellipse cx="4.9" cy="3.35" rx="1.93" ry="0.82" fill="#ffffff" opacity="0.33"/>
+</svg>

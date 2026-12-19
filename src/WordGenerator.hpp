@@ -16,7 +16,7 @@ struct WordGenerator : rack::Module {
         RATE_ATTEN_PARAM,           // New: Attenuverter for Clock Rate CV
 
         // Bit params
-        BIT_A_PARAMS,               // Starts at 9 (after renumbering)
+        BIT_A_PARAMS,               // Starts at 10
         BIT_A_PARAMS_LAST = BIT_A_PARAMS + 15,
         BIT_B_PARAMS,               // Starts at BIT_A_PARAMS + 16
         BIT_B_PARAMS_LAST = BIT_B_PARAMS + 15,
@@ -58,44 +58,39 @@ struct WordGenerator : rack::Module {
         NUM_LIGHTS
     };
     
-    // Module state
-    uint16_t wordA_switches = 0;
-    uint16_t wordB_switches = 0;
-    int currentStep = 0;
-    bool clockInputState = false;
-    float clockPhase = 0.f;
-    
-    bool isRunning = true;
-    bool singleCycleComplete = false;
-    bool forceSingleCycle = false;
-    
-    uint32_t prnState = 0x1; // For generating random bits
-    uint16_t currentPrnPatternA = 0; // Stores the 16-bit random pattern for Word A for the current step
-    uint16_t currentPrnPatternB = 0; // Stores the 16-bit random pattern for Word B for the current step
-    uint16_t stepFinalWordA = 0;     // Word A content (switches or PRN) decided at the last clock tick
-    uint16_t stepFinalWordB = 0;     // Word B content (switches or PRN) decided at the last clock tick
-    
-    // Trigger outputs & helpers
+    WordGenerator();
+    void process(const ProcessArgs& args) override;
+    void onReset(const ResetEvent& e) override;
+
+private:
+    int nextStep = 0;
+    bool singleCycleActive = false;
+    double clockPhase = 0.0;
+    bool internalClockHigh = false;
+
+    uint32_t prnState = 1;
+    uint16_t wordA = 0;
+    uint16_t wordB = 0;
+    uint16_t bitMask = 1;
+    bool swapWords = false;
+
     dsp::PulseGenerator firstBitPulse;
     dsp::PulseGenerator lastBitPulse;
-    dsp::PulseGenerator wordAGatePulse; // New for Word A Gate output
-    dsp::PulseGenerator wordBGatePulse; // New for Word B Gate output
-    // dsp::PulseGenerator manualClockPulse; // REMOVED as manual clock mode is removed
+    dsp::PulseGenerator wordAGatePulse;
+    dsp::PulseGenerator wordBGatePulse;
     dsp::SchmittTrigger clockTrigger;
     dsp::SchmittTrigger singleCycleButtonTrigger;
     dsp::SchmittTrigger resetTrigger;
-    dsp::SchmittTrigger manualExtTrigger; // For single cycle via MANUAL_TRIGGER_INPUT
-    dsp::SchmittTrigger invertAFlipTrigger; // New: for INVERT_A_FLIP_TRIGGER_INPUT
-    dsp::SchmittTrigger invertBFlipTrigger; // New: for INVERT_B_FLIP_TRIGGER_INPUT
-    dsp::SchmittTrigger modeFlipTrigger;    // New: for MODE_FLIP_TRIGGER_INPUT
-    
-    WordGenerator();
-    void process(const ProcessArgs& args) override;
-    
-private:
-    uint8_t computeOutputByte(uint16_t word, int startBit);
-    void advanceSequence();
-    uint32_t generatePRN(uint32_t state); // Still useful for getting raw random bits
+    dsp::SchmittTrigger manualExtTrigger;
+    dsp::SchmittTrigger invertAFlipTrigger;
+    dsp::SchmittTrigger invertBFlipTrigger;
+    dsp::SchmittTrigger modeFlipTrigger;
+
+    void clearPulses();
+    void resetSequence();
+    void latchWords(float probability);
+    bool processClock(const ProcessArgs& args, bool external);
+    uint32_t generatePRN(uint32_t state);
 };
 
-extern rack::Model* modelWordGenerator; 
+extern rack::Model* modelWordGenerator;
